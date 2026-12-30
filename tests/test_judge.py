@@ -8,6 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from app import judge, problems  # noqa: E402
+import server  # noqa: E402
 
 
 class JudgeTest(unittest.TestCase):
@@ -102,6 +103,13 @@ class JudgeTest(unittest.TestCase):
         info = judge.compiler_info()
         self.assertTrue(info["python"])
         self.assertIn("cpp", info["compilers"])
+
+    def test_health_payload_contract(self):
+        payload = server.health_payload()
+        self.assertEqual(payload["status"], "ok")
+        self.assertEqual(set(payload["languages"]), {"python", "java", "cpp"})
+        for lang, available in payload["languages"].items():
+            self.assertIs(available, bool(payload[lang]))
 
     def test_all_problems_have_metadata(self):
         items = problems.load_problems()

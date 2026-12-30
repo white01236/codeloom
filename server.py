@@ -17,6 +17,15 @@ BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
 
 
+def health_payload() -> dict:
+    info = judge.compiler_info()
+    return {
+        "status": "ok",
+        **info,
+        "languages": {k: bool(info.get(k)) for k in ("python", "java", "cpp")},
+    }
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
         print(f"[{self.log_date_time_string()}] {fmt % args}")
@@ -56,7 +65,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlparse(self.path).path
         if path == "/api/health":
-            self._send_json({"status": "ok", **judge.compiler_info()})
+            self._send_json(health_payload())
             return
         if path == "/api/problems":
             items = problems.load_problems()

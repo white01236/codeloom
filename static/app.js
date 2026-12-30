@@ -16,6 +16,15 @@
   };
 
   var $ = function (id) { return document.getElementById(id); };
+  function getLangs(health) {
+    var h = health && typeof health === 'object' ? health : {};
+    var langs = h.languages && typeof h.languages === 'object' ? h.languages : h;
+    return {
+      python: !!langs.python,
+      java: !!langs.java,
+      cpp: !!langs.cpp
+    };
+  }
   function esc(s) {
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -109,8 +118,9 @@
     if (!p) return;
     var order = ['python', 'java', 'cpp'];
     var labels = { python: 'Python', java: 'Java', cpp: 'C++' };
+    var langs = getLangs(state.health);
     $('lang-switch').innerHTML = order.map(function (lang) {
-      var available = !!state.health.languages[lang];
+      var available = langs[lang];
       var disabled = !available ? ' disabled title="本机未安装对应编译器"' : '';
       var active = lang === state.language ? ' is-active' : '';
       return '<button class="lang-btn' + active + '" type="button" data-lang="' + lang + '"' + disabled + '>' +
@@ -144,7 +154,7 @@
     var p = currentProblem();
     if (!p) return;
     var savedLang = load('lang-' + id, 'python');
-    state.language = state.health.languages[savedLang] ? savedLang : 'python';
+    state.language = getLangs(state.health)[savedLang] ? savedLang : 'python';
     $('empty-state').hidden = true;
     $('editor-view').hidden = false;
 
@@ -291,11 +301,21 @@
     state.solved = loadSet('solved');
     state.wrong = loadSet('wrong');
 
+    function getJson(url) {
+      return fetch(url).then(function (r) {
+        if (!r.ok) throw new Error('接口异常 ' + r.status + '：' + url);
+        return r.json();
+      }).then(function (data) {
+        if (!data || typeof data !== 'object') throw new Error('接口返回格式异常：' + url);
+        return data;
+      });
+    }
+
     Promise.all([
-      fetch('/api/health').then(function (r) { return r.json(); }),
-      fetch('/api/problems').then(function (r) { return r.json(); })
+      getJson('/api/health'),
+      getJson('/api/problems')
     ]).then(function (results) {
-      state.health = results[0];
+      state.health = results[0] || {};
       state.problems = results[1].problems || [];
       state.levels = results[1].levels || [];
       state.stats = results[1].stats || {};
