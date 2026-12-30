@@ -18,12 +18,12 @@ python server.py
 
 ## 已实现功能
 
-- **分阶题库（7 题）**：语法基础 / 数据结构 / 遥感实战（含 NDVI 计算、地表分类、灰度影像统计等贴合遥感专业的题目）
-- **在线判题**：Python 完整支持；检测到 `javac` 自动启用 Java；检测到 `g++` 自动启用 C++（未安装时界面会标注）
+- **分阶题库（10 题）**：语法基础 / 数据结构 / 遥感实战，含 NDVI / NDWI 计算、地表分类、灰度直方图峰值、变化掩膜外接矩形等贴合遥感专业的题目；按难度标注简单 / 中等 / 进阶，支持按分阶筛选
+- **在线判题**：Python 完整支持；检测到 `javac` + `java` 自动启用 Java；检测到 `g++` 或 `clang++` 自动启用 C++（未安装时界面会标注）；支持题目级 `float_tolerance` 浮点容差比对与逐行尾随空白归一化
 - **逐用例反馈**：展示期望输出、实际输出、运行耗时、编译错误与运行错误
 - **渐进提示与参考思路**：折叠查看，不直接暴露答案
 - **错题本与进度**：未通过自动收录，通过自动移除；代码草稿、语言选择与通过状态保存在浏览器本地
-- **提交记录**：服务端 `data/submissions.json` 持久化
+- **提交统计与记录**：服务端 `data/submissions.json` 持久化，提供提交次数、通过率与按语言分布统计
 
 ## 目录结构
 
@@ -52,7 +52,8 @@ codeloom/
 | GET | `/api/problems` | 题目列表（不含测试用例）与已完成题目 |
 | GET | `/api/problems/{id}` | 单题详情 |
 | POST | `/api/submit` | 提交代码判题，body: `{problem_id, language, code}` |
-| GET | `/api/submissions` | 最近 50 条提交记录 |
+| GET | `/api/submissions` | 最近 50 条提交记录（按时间倒序） |
+| GET | `/api/stats` | 提交次数、通过率、按语言分布与分阶通过进度 |
 
 ## 测试
 
@@ -64,7 +65,8 @@ python -m unittest discover -s tests -v
 
 在 `data/problems.json` 追加一个对象，字段说明：
 
-- `id`、`title`、`level`（`语法基础` / `数据结构` / `遥感实战`）、`tags`
+- `id`、`title`、`level`（`语法基础` / `数据结构` / `遥感实战`）、`difficulty`（`简单` / `中等` / `进阶`）、`tags`
+- 可选 `float_tolerance`（如 `0.005`）：逐行浮点数比对时允许该误差，适合数值型题目
 - `statement`、`input_format`、`output_format`、`sample_input`、`sample_output`
 - `test_cases`：`[{"input": "...", "expected": "..."}]`，判题时统一按去首尾空白 + 统一换行比对
 - `hint`、`approach`

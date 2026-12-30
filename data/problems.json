@@ -3,16 +3,28 @@
     "id": "hello_rs",
     "title": "第一行遥感代码",
     "level": "语法基础",
-    "tags": ["输出", "入门"],
+    "tags": [
+      "输出",
+      "入门"
+    ],
     "statement": "从标准输入读取一个地名（一行字符串），输出一行 `Hello, <地名> Remote Sensing!`。",
     "input_format": "一行字符串，表示地名（不含空格）。",
     "output_format": "一行字符串：Hello, <地名> Remote Sensing!",
     "sample_input": "Kunshan",
     "sample_output": "Hello, Kunshan Remote Sensing!",
     "test_cases": [
-      {"input": "Kunshan\n", "expected": "Hello, Kunshan Remote Sensing!"},
-      {"input": "Suzhou\n", "expected": "Hello, Suzhou Remote Sensing!"},
-      {"input": "Earth\n", "expected": "Hello, Earth Remote Sensing!"}
+      {
+        "input": "Kunshan\n",
+        "expected": "Hello, Kunshan Remote Sensing!"
+      },
+      {
+        "input": "Suzhou\n",
+        "expected": "Hello, Suzhou Remote Sensing!"
+      },
+      {
+        "input": "Earth\n",
+        "expected": "Hello, Earth Remote Sensing!"
+      }
     ],
     "hint": "用 input().strip() 读取字符串，再用 f-string 或字符串拼接格式化输出。",
     "approach": "读入字符串后直接按格式拼接输出，注意去掉末尾换行。",
@@ -20,22 +32,35 @@
       "python": "name = input().strip()\n# 在此输出：Hello, <name> Remote Sensing!\n",
       "java": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String name = sc.next();\n        // 在此输出：Hello, <name> Remote Sensing!\n    }\n}\n",
       "cpp": "#include <iostream>\n#include <string>\nint main() {\n    std::string name;\n    std::cin >> name;\n    // 在此输出：Hello, <name> Remote Sensing!\n    return 0;\n}\n"
-    }
+    },
+    "difficulty": "简单"
   },
   {
     "id": "ndvi_basic",
     "title": "计算 NDVI 植被指数",
     "level": "语法基础",
-    "tags": ["浮点运算", "遥感"],
+    "tags": [
+      "浮点运算",
+      "遥感"
+    ],
     "statement": "给定某像元的近红外波段反射率 NIR 与红光波段反射率 Red，计算归一化植被指数 NDVI = (NIR - Red) / (NIR + Red)，结果保留两位小数。",
     "input_format": "一行两个浮点数：NIR Red（0 < NIR + Red）。",
     "output_format": "一个保留两位小数的浮点数。",
     "sample_input": "0.8 0.2",
     "sample_output": "0.60",
     "test_cases": [
-      {"input": "0.8 0.2\n", "expected": "0.60"},
-      {"input": "0.5 0.5\n", "expected": "0.00"},
-      {"input": "0.3 0.6\n", "expected": "-0.33"}
+      {
+        "input": "0.8 0.2\n",
+        "expected": "0.60"
+      },
+      {
+        "input": "0.5 0.5\n",
+        "expected": "0.00"
+      },
+      {
+        "input": "0.3 0.6\n",
+        "expected": "-0.33"
+      }
     ],
     "hint": "先拆分成两个 float，套用公式后用格式化输出保留两位小数（Python 可用 f\"{x:.2f}\"）。",
     "approach": "NDVI 取值范围为 [-1, 1]；直接按公式计算并使用格式化字符串控制精度。",
@@ -43,22 +68,35 @@
       "python": "nir, red = map(float, input().split())\n# 计算 ndvi 并保留两位小数输出\n",
       "java": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        double nir = sc.nextDouble(), red = sc.nextDouble();\n        // 计算 ndvi 并保留两位小数输出\n    }\n}\n",
       "cpp": "#include <iostream>\n#include <iomanip>\nint main() {\n    double nir, red;\n    std::cin >> nir >> red;\n    // 计算 ndvi 并保留两位小数输出\n    return 0;\n}\n"
-    }
+    },
+    "difficulty": "简单"
   },
   {
     "id": "temp_avg",
     "title": "观测站平均温度",
     "level": "语法基础",
-    "tags": ["循环", "列表"],
+    "tags": [
+      "循环",
+      "列表"
+    ],
     "statement": "某气象站一天内记录了 n 个温度值，求这些温度的平均值，保留一位小数。",
     "input_format": "第一行整数 n；第二行 n 个整数，表示温度。",
     "output_format": "一个保留一位小数的浮点数。",
     "sample_input": "3\n20 25 30",
     "sample_output": "25.0",
     "test_cases": [
-      {"input": "3\n20 25 30\n", "expected": "25.0"},
-      {"input": "4\n10 10 10 12\n", "expected": "10.5"},
-      {"input": "1\n-5\n", "expected": "-5.0"}
+      {
+        "input": "3\n20 25 30\n",
+        "expected": "25.0"
+      },
+      {
+        "input": "4\n10 10 10 12\n",
+        "expected": "10.5"
+      },
+      {
+        "input": "1\n-5\n",
+        "expected": "-5.0"
+      }
     ],
     "hint": "先读入 n，再读入 n 个数求和；注意用浮点数做除法，避免整数除法截断。",
     "approach": "循环累加求和，均值 = sum / n，用格式化输出保留一位小数。",
@@ -66,22 +104,35 @@
       "python": "n = int(input())\ntemps = list(map(int, input().split()))\n# 计算平均值并保留一位小数\n",
       "java": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int sum = 0;\n        for (int i = 0; i < n; i++) sum += sc.nextInt();\n        // 计算平均值并保留一位小数\n    }\n}\n",
       "cpp": "#include <iostream>\n#include <iomanip>\nint main() {\n    int n; std::cin >> n;\n    int sum = 0, x;\n    for (int i = 0; i < n; i++) { std::cin >> x; sum += x; }\n    // 计算平均值并保留一位小数\n    return 0;\n}\n"
-    }
+    },
+    "difficulty": "简单"
   },
   {
     "id": "two_sum",
     "title": "像元配对：两数之和",
     "level": "数据结构",
-    "tags": ["哈希表", "数组"],
+    "tags": [
+      "哈希表",
+      "数组"
+    ],
     "statement": "给定 n 个整数与一个目标值 target，找出数组中两个数之和等于 target 的一组下标，按升序输出（下标从 0 开始）。题目保证有唯一解。",
     "input_format": "第一行 n；第二行 n 个整数；第三行 target。",
     "output_format": "两个整数，空格分隔：i j（i < j）。",
     "sample_input": "4\n2 7 11 15\n9",
     "sample_output": "0 1",
     "test_cases": [
-      {"input": "4\n2 7 11 15\n9\n", "expected": "0 1"},
-      {"input": "3\n3 2 4\n6\n", "expected": "1 2"},
-      {"input": "5\n1 4 6 8 10\n14\n", "expected": "2 3"}
+      {
+        "input": "4\n2 7 11 15\n9\n",
+        "expected": "0 1"
+      },
+      {
+        "input": "3\n3 2 4\n6\n",
+        "expected": "1 2"
+      },
+      {
+        "input": "5\n1 4 6 8 10\n14\n",
+        "expected": "2 3"
+      }
     ],
     "hint": "边遍历边把「数值 -> 下标」存进字典，检查 target - 当前值 是否已经出现过。",
     "approach": "单次遍历的哈希表法，时间复杂度 O(n)；注意先查表再插入，避免同一个元素被用两次。",
@@ -89,22 +140,35 @@
       "python": "n = int(input())\nnums = list(map(int, input().split()))\ntarget = int(input())\n# 用字典记录已见数值对应的下标\n",
       "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] nums = new int[n];\n        for (int i = 0; i < n; i++) nums[i] = sc.nextInt();\n        int target = sc.nextInt();\n        // 用 HashMap 记录已见数值对应的下标\n    }\n}\n",
       "cpp": "#include <iostream>\n#include <vector>\n#include <unordered_map>\nint main() {\n    int n; std::cin >> n;\n    std::vector<int> nums(n);\n    for (int& x : nums) std::cin >> x;\n    int target; std::cin >> target;\n    // 用 unordered_map 记录已见数值对应的下标\n    return 0;\n}\n"
-    }
+    },
+    "difficulty": "中等"
   },
   {
     "id": "pixel_max",
     "title": "影像矩阵最大值定位",
     "level": "数据结构",
-    "tags": ["二维数组", "遍历"],
+    "tags": [
+      "二维数组",
+      "遍历"
+    ],
     "statement": "给定一幅 rows × cols 的灰度影像矩阵，找出最大像元值及其所在位置（行、列均从 0 开始）。若有多个最大值，输出最先出现的那个。",
     "input_format": "第一行 rows cols；接下来 rows 行，每行 cols 个整数。",
     "output_format": "三个整数：最大值 行号 列号，空格分隔。",
     "sample_input": "2 3\n1 5 3\n9 2 4",
     "sample_output": "9 1 0",
     "test_cases": [
-      {"input": "2 3\n1 5 3\n9 2 4\n", "expected": "9 1 0"},
-      {"input": "1 4\n-3 -1 -2 -5\n", "expected": "-1 0 1"},
-      {"input": "2 2\n7 7\n3 7\n", "expected": "7 0 0"}
+      {
+        "input": "2 3\n1 5 3\n9 2 4\n",
+        "expected": "9 1 0"
+      },
+      {
+        "input": "1 4\n-3 -1 -2 -5\n",
+        "expected": "-1 0 1"
+      },
+      {
+        "input": "2 2\n7 7\n3 7\n",
+        "expected": "7 0 0"
+      }
     ],
     "hint": "用两个嵌套循环遍历行列；初始化最大值为矩阵第一个元素，只在严格大于时更新即可保证取到最先出现的位置。",
     "approach": "按行优先遍历，维护 (best_val, best_r, best_c)，时间复杂度 O(rows × cols)。",
@@ -112,23 +176,40 @@
       "python": "rows, cols = map(int, input().split())\ngrid = [list(map(int, input().split())) for _ in range(rows)]\n# 遍历矩阵，记录最大值及行列号\n",
       "java": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int rows = sc.nextInt(), cols = sc.nextInt();\n        int[][] grid = new int[rows][cols];\n        for (int r = 0; r < rows; r++)\n            for (int c = 0; c < cols; c++) grid[r][c] = sc.nextInt();\n        // 遍历矩阵，记录最大值及行列号\n    }\n}\n",
       "cpp": "#include <iostream>\n#include <vector>\nint main() {\n    int rows, cols; std::cin >> rows >> cols;\n    std::vector<std::vector<int>> grid(rows, std::vector<int>(cols));\n    for (int r = 0; r < rows; r++)\n        for (int c = 0; c < cols; c++) std::cin >> grid[r][c];\n    // 遍历矩阵，记录最大值及行列号\n    return 0;\n}\n"
-    }
+    },
+    "difficulty": "中等"
   },
   {
     "id": "ndvi_classify",
     "title": "地表覆盖类型判别",
     "level": "遥感实战",
-    "tags": ["NDVI", "条件分支", "遥感"],
+    "tags": [
+      "NDVI",
+      "条件分支",
+      "遥感"
+    ],
     "statement": "根据像元的 NDVI 值判别地表覆盖类型。已知 NDVI = (NIR - Red) / (NIR + Red)，分类规则如下：\n- NDVI < 0：water\n- 0 ≤ NDVI < 0.2：bare\n- 0.2 ≤ NDVI < 0.5：urban\n- NDVI ≥ 0.5：vegetation\n输出对应的英文标签。",
     "input_format": "一行两个浮点数：NIR Red。",
     "output_format": "一个字符串标签：water / bare / urban / vegetation。",
     "sample_input": "0.7 0.4",
     "sample_output": "urban",
     "test_cases": [
-      {"input": "0.3 0.5\n", "expected": "water"},
-      {"input": "0.4 0.3\n", "expected": "bare"},
-      {"input": "0.7 0.4\n", "expected": "urban"},
-      {"input": "0.9 0.2\n", "expected": "vegetation"}
+      {
+        "input": "0.3 0.5\n",
+        "expected": "water"
+      },
+      {
+        "input": "0.4 0.3\n",
+        "expected": "bare"
+      },
+      {
+        "input": "0.7 0.4\n",
+        "expected": "urban"
+      },
+      {
+        "input": "0.9 0.2\n",
+        "expected": "vegetation"
+      }
     ],
     "hint": "先把 NDVI 算出来，再按从低到高的顺序用 if / elif 判断区间，注意边界是左闭右开。",
     "approach": "直接套用 NDVI 公式后进行四分支判断；建议在判断时使用未四舍五入的原始值。",
@@ -136,22 +217,36 @@
       "python": "nir, red = map(float, input().split())\nndvi = (nir - red) / (nir + red)\n# 按阈值输出 water / bare / urban / vegetation\n",
       "java": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        double nir = sc.nextDouble(), red = sc.nextDouble();\n        double ndvi = (nir - red) / (nir + red);\n        // 按阈值输出 water / bare / urban / vegetation\n    }\n}\n",
       "cpp": "#include <iostream>\nint main() {\n    double nir, red; std::cin >> nir >> red;\n    double ndvi = (nir - red) / (nir + red);\n    // 按阈值输出 water / bare / urban / vegetation\n    return 0;\n}\n"
-    }
+    },
+    "difficulty": "中等"
   },
   {
     "id": "image_stats",
     "title": "灰度影像基本统计",
     "level": "遥感实战",
-    "tags": ["矩阵", "统计", "遥感"],
+    "tags": [
+      "矩阵",
+      "统计",
+      "遥感"
+    ],
     "statement": "给定 rows × cols 的灰度影像矩阵，输出像元总和、平均值（保留一位小数）与最大值，用空格分隔。",
     "input_format": "第一行 rows cols；接下来 rows 行，每行 cols 个整数。",
     "output_format": "三个值：总和 平均值(1位小数) 最大值。",
     "sample_input": "2 2\n1 2\n3 4",
     "sample_output": "10 2.5 4",
     "test_cases": [
-      {"input": "2 2\n1 2\n3 4\n", "expected": "10 2.5 4"},
-      {"input": "1 3\n10 20 30\n", "expected": "60 20.0 30"},
-      {"input": "2 1\n-4\n-6\n", "expected": "-10 -5.0 -4"}
+      {
+        "input": "2 2\n1 2\n3 4\n",
+        "expected": "10 2.5 4"
+      },
+      {
+        "input": "1 3\n10 20 30\n",
+        "expected": "60 20.0 30"
+      },
+      {
+        "input": "2 1\n-4\n-6\n",
+        "expected": "-10 -5.0 -4"
+      }
     ],
     "hint": "一次遍历同时累加总和并更新最大值，最后除以 rows * cols 得到均值。",
     "approach": "线性扫描 O(rows × cols)，注意均值使用浮点除法。",
@@ -159,6 +254,127 @@
       "python": "rows, cols = map(int, input().split())\ntotal, mx, count = 0, None, rows * cols\nfor _ in range(rows):\n    for v in map(int, input().split()):\n        total += v\n        # 更新 mx\n# 输出 total、平均值、mx\n",
       "java": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int rows = sc.nextInt(), cols = sc.nextInt();\n        long total = 0; int mx = Integer.MIN_VALUE;\n        for (int i = 0; i < rows * cols; i++) {\n            int v = sc.nextInt();\n            total += v;\n            if (v > mx) mx = v;\n        }\n        // 输出 total、平均值、mx\n    }\n}\n",
       "cpp": "#include <iostream>\n#include <iomanip>\n#include <climits>\nint main() {\n    int rows, cols; std::cin >> rows >> cols;\n    long long total = 0; int mx = INT_MIN;\n    for (int i = 0; i < rows * cols; i++) {\n        int v; std::cin >> v;\n        total += v;\n        if (v > mx) mx = v;\n    }\n    // 输出 total、平均值、mx\n    return 0;\n}\n"
+    },
+    "difficulty": "中等"
+  },
+  {
+    "id": "ndwi_water",
+    "title": "计算 NDWI 水体指数",
+    "level": "语法基础",
+    "difficulty": "简单",
+    "tags": [
+      "浮点运算",
+      "遥感",
+      "水体"
+    ],
+    "float_tolerance": 0.005,
+    "statement": "归一化水体指数 NDWI = (Green - NIR) / (Green + NIR)。给定某像元的绿光与近红外反射率，计算 NDWI 并保留两位小数；本题允许 0.005 的浮点误差。",
+    "input_format": "一行两个浮点数：Green NIR（0 < Green + NIR）。",
+    "output_format": "一个保留两位小数的浮点数。",
+    "sample_input": "0.2 0.8",
+    "sample_output": "-0.60",
+    "test_cases": [
+      {
+        "input": "0.2 0.8\n",
+        "expected": "-0.60"
+      },
+      {
+        "input": "0.7 0.1\n",
+        "expected": "0.75"
+      },
+      {
+        "input": "0.5 0.5\n",
+        "expected": "0.00"
+      }
+    ],
+    "hint": "与 NDVI 公式类似，只是分子变成 Green - NIR；注意输出两位小数。",
+    "approach": "按公式计算后格式化输出；浮点容差允许 0.6 与 0.60 这类等价写法。",
+    "starter": {
+      "python": "green, nir = map(float, input().split())\n# 计算 ndwi 并保留两位小数输出\n",
+      "java": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        double green = sc.nextDouble(), nir = sc.nextDouble();\n        // 计算 ndwi 并保留两位小数输出\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <iomanip>\nint main() {\n    double green, nir; std::cin >> green >> nir;\n    // 计算 ndwi 并保留两位小数输出\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "histogram_peak",
+    "title": "灰度直方图峰值",
+    "level": "数据结构",
+    "difficulty": "中等",
+    "tags": [
+      "直方图",
+      "计数",
+      "遥感"
+    ],
+    "statement": "给定 n 个 0~255 的灰度像元值，找出出现次数最多的灰度值；若有多个并列，输出其中最小的值。",
+    "input_format": "第一行整数 n；第二行 n 个 0~255 的整数。",
+    "output_format": "一个整数：出现频率最高且最小的灰度值。",
+    "sample_input": "6\n10 20 20 10 30 20",
+    "sample_output": "20",
+    "test_cases": [
+      {
+        "input": "6\n10 20 20 10 30 20\n",
+        "expected": "20"
+      },
+      {
+        "input": "4\n5 5 7 7\n",
+        "expected": "5"
+      },
+      {
+        "input": "1\n255\n",
+        "expected": "255"
+      },
+      {
+        "input": "5\n0 1 2 3 4\n",
+        "expected": "0"
+      }
+    ],
+    "hint": "用长度为 256 的数组做计数，再从 0 到 255 遍历，只在计数严格大于当前最大值时更新答案。",
+    "approach": "计数数组 O(n + 256)；从小到大遍历且用严格大于判断，自然解决并列取最小值。",
+    "starter": {
+      "python": "n = int(input())\nvals = list(map(int, input().split()))\n# 统计直方图并找出峰值灰度值\n",
+      "java": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] hist = new int[256];\n        for (int i = 0; i < n; i++) hist[sc.nextInt()]++;\n        // 找出峰值灰度值\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\nint main() {\n    int n; std::cin >> n;\n    std::vector<int> hist(256, 0);\n    for (int i = 0; i < n; i++) { int v; std::cin >> v; hist[v]++; }\n    // 找出峰值灰度值\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "bbox_from_mask",
+    "title": "变化掩膜外接矩形",
+    "level": "遥感实战",
+    "difficulty": "进阶",
+    "tags": [
+      "二值掩膜",
+      "变化检测",
+      "遥感"
+    ],
+    "statement": "两期影像做变化检测后得到 rows × cols 的二值掩膜（1 表示变化，0 表示未变化）。求所有变化像元的最小外接矩形，输出 min_row min_col max_row max_col（行列从 0 开始）。若没有变化像元，输出 -1。",
+    "input_format": "第一行 rows cols；接下来 rows 行，每行 cols 个整数（0 或 1），以空格分隔。",
+    "output_format": "四个整数：min_row min_col max_row max_col；若无变化像元输出 -1。",
+    "sample_input": "3 4\n0 0 0 0\n0 1 1 0\n0 0 1 0",
+    "sample_output": "1 1 2 2",
+    "test_cases": [
+      {
+        "input": "3 4\n0 0 0 0\n0 1 1 0\n0 0 1 0\n",
+        "expected": "1 1 2 2"
+      },
+      {
+        "input": "2 2\n0 0\n0 0\n",
+        "expected": "-1"
+      },
+      {
+        "input": "1 5\n0 0 1 0 0\n",
+        "expected": "0 2 0 2"
+      },
+      {
+        "input": "2 3\n1 0 0\n0 0 1\n",
+        "expected": "0 0 1 2"
+      }
+    ],
+    "hint": "初始化 min_r / min_c 为一个大数、max_r / max_c 为 -1；遇到 1 就更新四个边界，最后检查是否出现过 1。",
+    "approach": "单趟扫描 O(rows × cols)，只维护边界坐标，不需要保存额外矩阵。",
+    "starter": {
+      "python": "rows, cols = map(int, input().split())\nmin_r, min_c, max_r, max_c = 10**9, 10**9, -1, -1\nfor r in range(rows):\n    vals = list(map(int, input().split()))\n    # 更新变化像元的外接矩形\n",
+      "java": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int rows = sc.nextInt(), cols = sc.nextInt();\n        int minR = Integer.MAX_VALUE, minC = Integer.MAX_VALUE, maxR = -1, maxC = -1;\n        for (int r = 0; r < rows; r++) {\n            for (int c = 0; c < cols; c++) {\n                int v = sc.nextInt();\n                // 更新变化像元的外接矩形\n            }\n        }\n        // 输出四个边界或 -1\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <climits>\nint main() {\n    int rows, cols; std::cin >> rows >> cols;\n    int minR = INT_MAX, minC = INT_MAX, maxR = -1, maxC = -1;\n    for (int r = 0; r < rows; r++) {\n        for (int c = 0; c < cols; c++) {\n            int v; std::cin >> v;\n            // 更新变化像元的外接矩形\n        }\n    }\n    // 输出四个边界或 -1\n    return 0;\n}\n"
     }
   }
 ]

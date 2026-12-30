@@ -8,6 +8,8 @@
     currentId: null,
     language: 'python',
     activeTab: 'problems',
+    levelFilter: '全部',
+    stats: {},
     submissions: [],
     solved: new Set(),
     wrong: new Set()
@@ -36,16 +38,42 @@
     return null;
   }
 
+  function renderLevelFilter() {
+    var opts = ['全部'].concat(state.levels);
+    $('level-filter').innerHTML = opts.map(function (lv) {
+      var active = lv === state.levelFilter ? ' is-active' : '';
+      return '<button class="filter-chip' + active + '" type="button" data-level="' + esc(lv) + '">' + esc(lv) + '</button>';
+    }).join('');
+    $('level-filter').querySelectorAll('.filter-chip').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.levelFilter = btn.getAttribute('data-level');
+        renderLevelFilter();
+        renderSidebar();
+      });
+    });
+  }
+
+  function renderStats() {
+    var s = state.stats || {};
+    $('stats-line').textContent = s.submissions
+      ? '提交 ' + s.submissions + ' 次 · 通过率 ' + s.pass_rate + '%'
+      : '暂无提交统计';
+  }
+
   function renderSidebar() {
     var body = $('sidebar-body');
     if (state.activeTab === 'problems') {
       var html = '';
       state.levels.forEach(function (level) {
-        html += '<div class="level-title">' + esc(level) + '</div>';
-        state.problems.filter(function (p) { return p.level === level; }).forEach(function (p) {
+        if (state.levelFilter !== '全部' && state.levelFilter !== level) return;
+        var group = state.problems.filter(function (p) { return p.level === level; });
+        var done = group.filter(function (p) { return state.solved.has(p.id); }).length;
+        html += '<div class="level-title">' + esc(level) + ' · ' + done + '/' + group.length + '</div>';
+        group.forEach(function (p) {
           var cls = state.solved.has(p.id) ? 'solved' : (state.wrong.has(p.id) ? 'wrong' : '');
           html += '<button class="problem-item' + (p.id === state.currentId ? ' is-active' : '') + '" type="button" data-id="' + esc(p.id) + '">' +
-            '<span class="dot ' + cls + '"></span><span class="title">' + esc(p.title) + '</span></button>';
+            '<span class="dot ' + cls + '"></span><span class="title">' + esc(p.title) + '</span>' +
+            '<span class="badge">' + esc(p.difficulty || '') + '</span></button>';
         });
       });
       body.innerHTML = html;
@@ -121,6 +149,7 @@
     $('editor-view').hidden = false;
 
     $('p-level').textContent = p.level;
+    $('p-difficulty').textContent = p.difficulty || '';
     $('p-title').textContent = p.title;
     $('p-tags').innerHTML = (p.tags || []).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('');
     $('p-statement').textContent = p.statement;
@@ -205,6 +234,7 @@
       updateStatusMark();
       renderSidebar();
       loadHistory();
+      loadStats();
     }).catch(function (err) {
       renderResult({ error: '无法连接服务：' + err.message });
     }).finally(function () {
@@ -217,6 +247,13 @@
     fetch('/api/submissions').then(function (r) { return r.json(); }).then(function (data) {
       state.submissions = data.submissions || [];
       if (state.activeTab === 'history') renderSidebar();
+    }).catch(function () {});
+  }
+
+  function loadStats() {
+    fetch('/api/stats').then(function (r) { return r.json(); }).then(function (data) {
+      state.stats = data;
+      renderStats();
     }).catch(function () {});
   }
 
@@ -261,8 +298,11 @@
       state.health = results[0];
       state.problems = results[1].problems || [];
       state.levels = results[1].levels || [];
+      state.stats = results[1].stats || {};
       (results[1].solved || []).forEach(function (id) { state.solved.add(id); });
       store('solved', JSON.stringify(Array.from(state.solved)));
+      renderLevelFilter();
+      renderStats();
       renderSidebar();
       loadHistory();
       if (state.problems.length) selectProblem(state.problems[0].id);

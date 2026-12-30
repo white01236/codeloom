@@ -6,7 +6,6 @@
 
 import json
 import os
-import shutil
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -57,14 +56,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlparse(self.path).path
         if path == "/api/health":
-            self._send_json({
-                "status": "ok",
-                "languages": {
-                    "python": True,
-                    "java": shutil.which("javac") is not None,
-                    "cpp": shutil.which("g++") is not None,
-                },
-            })
+            self._send_json({"status": "ok", **judge.compiler_info()})
             return
         if path == "/api/problems":
             items = problems.load_problems()
@@ -72,6 +64,24 @@ class Handler(BaseHTTPRequestHandler):
                 "levels": problems.levels(items),
                 "problems": [problems.public_problem(p) for p in items],
                 "solved": sorted(storage.solved_ids()),
+                "stats": storage.stats(),
+            })
+            return
+        if path == "/api/stats":
+            items = problems.load_problems()
+            solved = storage.solved_ids()
+            by_level = {}
+            for lv in problems.levels(items):
+                group = [p for p in items if p["level"] == lv]
+                by_level[lv] = {
+                    "total": len(group),
+                    "solved": sum(1 for p in group if p["id"] in solved),
+                }
+            self._send_json({
+                "total_problems": len(items),
+                "solved_problems": len(solved & {p["id"] for p in items}),
+                "by_level": by_level,
+                **storage.stats(),
             })
             return
         if path.startswith("/api/problems/"):

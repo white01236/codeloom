@@ -19,8 +19,34 @@ SUPPORTED_LANGUAGES = ("python", "java", "cpp")
 
 
 def normalize_output(text: str) -> str:
-    """统一换行并去除首尾空白，避免评测因格式差异误判。"""
-    return text.replace("\r\n", "\n").strip()
+    """统一换行、去除各行尾随空白与首尾空行，避免评测因格式差异误判。"""
+    lines = [line.rstrip() for line in text.replace("\r\n", "\n").split("\n")]
+    return "\n".join(lines).strip()
+
+
+def find_cpp_compiler() -> str | None:
+    """按 g++ → clang++ 顺序查找可用的 C++17 编译器。"""
+    for name in ("g++", "clang++"):
+        found = shutil.which(name)
+        if found:
+            return found
+    return None
+
+
+def compiler_info() -> dict:
+    """返回各语言运行环境的可用状态与编译器名称。"""
+    javac, java = shutil.which("javac"), shutil.which("java")
+    cxx = find_cpp_compiler()
+    return {
+        "python": True,
+        "java": bool(javac and java),
+        "cpp": bool(cxx),
+        "compilers": {
+            "python": sys.version.split()[0],
+            "java": javac or "",
+            "cpp": cxx or "",
+        },
+    }
 
 
 def _minimal_env(tmpdir: str) -> dict[str, str]:
@@ -28,6 +54,8 @@ def _minimal_env(tmpdir: str) -> dict[str, str]:
         "PATH": os.environ.get("PATH", ""),
         "LANG": "C.UTF-8",
         "PYTHONIOENCODING": "utf-8",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
         "TMPDIR": tmpdir,
     }
 
@@ -40,9 +68,9 @@ def _prepare(tmpdir: Path, language: str, code: str) -> tuple[list[str] | None, 
 
     if language == "java":
         (tmpdir / "Main.java").write_text(code, encoding="utf-8")
-        javac = shutil.which("javac")
-        if not javac:
-            return None, "本机未找到 javac，无法运行 Java 提交。"
+        javac, java = shutil.which("javac"), shutil.which("java")
+        if not javac or not java:
+            return None, "本机未找到 javac / java，无法运行 Java 提交。"
         proc = subprocess.run(
             [javac, "-encoding", "UTF-8", "Main.java"],
             cwd=tmpdir, capture_output=True, text=True,
@@ -51,16 +79,16 @@ def _prepare(tmpdir: Path, language: str, code: str) -> tuple[list[str] | None, 
         )
         if proc.returncode != 0:
             return None, (proc.stderr or proc.stdout).strip()[:MAX_OUTPUT_CHARS]
-        return ["java", "-cp", ".", "Main"], ""
+        return [java, "-cp", ".", "Main"], ""
 
     if language == "cpp":
-        gpp = shutil.which("g++")
-        if not gpp:
-            return None, "本机未找到 g++，无法运行 C++ 提交（安装 MinGW-w64 后自动启用）。"
+        cxx = find_cpp_compiler()
+        if not cxx:
+            return None, "本机未找到 g++ / clang++，无法运行 C++ 提交（安装 MinGW-w64 后自动启用）。"
         (tmpdir / "main.cpp").write_text(code, encoding="utf-8")
         exe = "main.exe" if os.name == "nt" else "main"
         proc = subprocess.run(
-            [gpp, "-std=c++17", "-O2", "-o", exe, "main.cpp"],
+            [cxx, "-std=c++17", "-O2", "-o", exe, "main.cpp"],
             cwd=tmpdir, capture_output=True, text=True,
             encoding="utf-8", errors="replace", timeout=TIMEOUT_SECONDS,
             env=_minimal_env(str(tmpdir)),
@@ -70,6 +98,25 @@ def _prepare(tmpdir: Path, language: str, code: str) -> tuple[list[str] | None, 
         return [f"./{exe}"], ""
 
     return None, f"不支持的语言：{language}"
+
+
+def outputs_match(expected: str, actual: str, tolerance: float | None = None) -> bool:
+    """按行比对输出；设置 float_tolerance 时允许逐行浮点误差。"""
+    if tolerance is None:
+        return expected == actual
+    exp_lines, act_lines = expected.split("\n"), actual.split("\n")
+    if len(exp_lines) != len(act_lines):
+        return False
+    for e, a in zip(exp_lines, act_lines):
+        if e == a:
+            continue
+        try:
+            if abs(float(e) - float(a)) <= tolerance:
+                continue
+        except ValueError:
+            pass
+        return False
+    return True
 
 
 def judge(problem: dict, language: str, code: str) -> dict:
@@ -146,7 +193,11 @@ def judge(problem: dict, language: str, code: str) -> dict:
                     result["runtime_error"] = case_result["stderr"] or f"退出码 {proc.returncode}"
                 case_result["passed"] = (
                     proc.returncode == 0
-                    and case_result["actual"] == case_result["expected"]
+                    and outputs_match(
+                        case_result["expected"],
+                        case_result["actual"],
+                        problem.get("float_tolerance"),
+                    )
                 )
             finally:
                 case_result["elapsed_ms"] = int((time.perf_counter() - started) * 1000)

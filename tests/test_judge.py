@@ -83,6 +83,35 @@ class JudgeTest(unittest.TestCase):
         self.assertNotIn("test_cases", pub)
         self.assertIn("hint", pub)
 
+    def test_normalize_output_trailing_spaces(self):
+        self.assertEqual(judge.normalize_output("a  \r\nb\t\n"), "a\nb")
+
+    def test_float_tolerance(self):
+        self.assertTrue(judge.outputs_match("0.60", "0.6", 0.005))
+        self.assertTrue(judge.outputs_match("0.60\n1.00", "0.602\n1.0", 0.005))
+        self.assertFalse(judge.outputs_match("0.60", "0.62", 0.005))
+        self.assertFalse(judge.outputs_match("0.60\n1.00", "0.60", 0.005))
+
+    def test_ndwi_with_tolerance(self):
+        ndwi = problems.get_problem("ndwi_water")
+        code = "g,n=map(float,input().split())\nprint((g-n)/(g+n))\n"
+        res = judge.judge(ndwi, "python", code)
+        self.assertTrue(res["passed"], res)
+
+    def test_compiler_info(self):
+        info = judge.compiler_info()
+        self.assertTrue(info["python"])
+        self.assertIn("cpp", info["compilers"])
+
+    def test_all_problems_have_metadata(self):
+        items = problems.load_problems()
+        self.assertGreaterEqual(len(items), 10)
+        for p in items:
+            self.assertIn("difficulty", p)
+            self.assertIn("starter", p)
+            self.assertTrue(p["test_cases"])
+            self.assertEqual(set(p["starter"]), set(judge.SUPPORTED_LANGUAGES))
+
 
 if __name__ == "__main__":
     unittest.main()
