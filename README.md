@@ -1,0 +1,89 @@
+# CodeLoom · 编程学习平台（可运行骨架）
+
+![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)
+![License: MIT](https://img.shields.io/badge/License-MIT-green)
+![Status](https://img.shields.io/badge/status-在研原型-orange)
+
+面向 C++ / Python / Java 的交互式练习与判题平台最小可用版本（MVP）。零第三方依赖，Python 标准库即可启动，适配「先跑通单语言判题闭环」的实施路线。
+
+## 快速启动
+
+```bash
+git clone https://github.com/white01236/codeloom.git
+cd codeloom
+python server.py
+```
+
+浏览器打开 **http://127.0.0.1:8000**。如需换端口：`PORT=8080 python server.py`。Windows 用户也可以直接双击 `run.bat` 启动。
+
+## 已实现功能
+
+- **分阶题库（7 题）**：语法基础 / 数据结构 / 遥感实战（含 NDVI 计算、地表分类、灰度影像统计等贴合遥感专业的题目）
+- **在线判题**：Python 完整支持；检测到 `javac` 自动启用 Java；检测到 `g++` 自动启用 C++（未安装时界面会标注）
+- **逐用例反馈**：展示期望输出、实际输出、运行耗时、编译错误与运行错误
+- **渐进提示与参考思路**：折叠查看，不直接暴露答案
+- **错题本与进度**：未通过自动收录，通过自动移除；代码草稿、语言选择与通过状态保存在浏览器本地
+- **提交记录**：服务端 `data/submissions.json` 持久化
+
+## 目录结构
+
+```
+codeloom/
+├── server.py              # HTTP 服务与 API 路由
+├── app/
+│   ├── judge.py           # 判题核心：编译/执行/超时/用例比对
+│   ├── problems.py        # 题库读取与公开视图（隐藏测试用例）
+│   └── storage.py         # 提交记录持久化
+├── data/
+│   ├── problems.json      # 题库（含测试用例、提示、参考思路、初始模板）
+│   └── submissions.json   # 运行后自动生成
+├── static/                # 前端单页（HTML/CSS/JS，零依赖）
+├── tests/test_judge.py    # 判题单元测试
+├── requirements.txt       # 依赖说明（仅标准库）
+├── run.bat                # Windows 一键启动
+└── LICENSE                # MIT
+```
+
+## API
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| GET | `/api/health` | 服务状态与可用语言 |
+| GET | `/api/problems` | 题目列表（不含测试用例）与已完成题目 |
+| GET | `/api/problems/{id}` | 单题详情 |
+| POST | `/api/submit` | 提交代码判题，body: `{problem_id, language, code}` |
+| GET | `/api/submissions` | 最近 50 条提交记录 |
+
+## 测试
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## 添加新题
+
+在 `data/problems.json` 追加一个对象，字段说明：
+
+- `id`、`title`、`level`（`语法基础` / `数据结构` / `遥感实战`）、`tags`
+- `statement`、`input_format`、`output_format`、`sample_input`、`sample_output`
+- `test_cases`：`[{"input": "...", "expected": "..."}]`，判题时统一按去首尾空白 + 统一换行比对
+- `hint`、`approach`
+- `starter`：`{"python": "...", "java": "...", "cpp": "..."}` 初始代码模板
+
+## 安全说明与后续路线
+
+当前 `judge.py` 使用 `subprocess` + 超时 + 临时目录做基础隔离，仅适用于**本地开发与课程演示**，不能抵御恶意代码。生产环境应：
+
+1. 将执行环节迁移到 Docker / 容器沙箱，限制 CPU、内存、网络与文件系统
+2. 后端切换到 FastAPI + PostgreSQL，增加用户系统与题目管理后台
+3. 前端迁移到 React，接入提示式答疑助手与学习路径可视化
+
+## 相关项目
+
+个人主页：[white01236.github.io/-white01236.github.io](https://white01236.github.io/-white01236.github.io/)
+
+同系列在研项目：
+
+- [GeoKB · 个人知识库智能体（遥感 × CV）](https://github.com/white01236/geokb)
+- [GeoPipe · 小型工具箱与工具编排智能体](https://github.com/white01236/geotoolbox)
+

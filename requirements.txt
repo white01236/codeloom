@@ -1,0 +1,2 @@
+# CodeLoom 仅依赖 Python 3.10+ 标准库，无需安装第三方包。
+# 判题支持 C++ / Java 时，需要系统 PATH 中可用的 g++ 与 javac。

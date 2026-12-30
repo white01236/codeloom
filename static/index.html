@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeLoom · 编程学习平台</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('codeloom-theme');
+        document.documentElement.setAttribute('data-theme', t || 'dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">CL</span>
+        <div>
+          <strong>CodeLoom</strong>
+          <span class="brand-sub">C++ / Python / Java 练习与判题</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="progress-pill" id="progress-pill">已通过 0 / 0</span>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="tabs" role="tablist">
+        <button class="tab is-active" type="button" data-tab="problems">题库</button>
+        <button class="tab" type="button" data-tab="wrong">错题本 <span class="badge" id="wrong-badge">0</span></button>
+        <button class="tab" type="button" data-tab="history">提交记录</button>
+      </div>
+      <div class="sidebar-body" id="sidebar-body"></div>
+      <div class="sidebar-footer">思考，行动和改变 · white01236 · <a href="https://github.com/white01236/codeloom" target="_blank" rel="noopener">GitHub 源码</a> · <a href="https://white01236.github.io/-white01236.github.io/" target="_blank" rel="noopener">个人主页</a></div>
+    </aside>
+
+    <main class="workspace" id="workspace">
+      <div class="empty-state" id="empty-state">正在加载题库…</div>
+      <div id="editor-view" hidden>
+        <section class="panel problem-panel">
+          <div class="problem-head">
+            <div>
+              <span class="level-tag" id="p-level"></span>
+              <h1 id="p-title"></h1>
+              <div class="tag-list" id="p-tags"></div>
+            </div>
+            <span class="status-mark" id="p-status"></span>
+          </div>
+          <p class="statement" id="p-statement"></p>
+          <div class="io-grid">
+            <div><h4>输入格式</h4><p id="p-input"></p></div>
+            <div><h4>输出格式</h4><p id="p-output"></p></div>
+          </div>
+          <div class="sample-grid">
+            <div><h4>样例输入</h4><pre id="p-sample-in"></pre></div>
+            <div><h4>样例输出</h4><pre id="p-sample-out"></pre></div>
+          </div>
+        </section>
+
+        <section class="panel code-panel">
+          <div class="code-toolbar">
+            <div class="lang-switch" id="lang-switch" role="group" aria-label="选择语言"></div>
+            <div class="code-actions">
+              <button class="btn btn-ghost" type="button" id="reset-btn">重置模板</button>
+              <button class="btn btn-primary" type="button" id="submit-btn">提交判题 ▶</button>
+            </div>
+          </div>
+          <textarea id="code-editor" spellcheck="false" aria-label="代码编辑区"></textarea>
+          <div class="editor-hint">按 Tab 缩进 4 空格 · 代码草稿自动保存在本机浏览器</div>
+        </section>
+
+        <section class="panel result-panel" id="result-panel">
+          <div class="result-head">
+            <h3>判题结果</h3>
+            <span class="result-summary" id="result-summary">尚未提交</span>
+          </div>
+          <div id="result-body" class="result-body"></div>
+        </section>
+
+        <section class="panel help-panel">
+          <details id="hint-box">
+            <summary>渐进提示</summary>
+            <p id="p-hint"></p>
+          </details>
+          <details id="approach-box">
+            <summary>参考思路</summary>
+            <p id="p-approach"></p>
+          </details>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
