@@ -4,7 +4,7 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-green)
 ![Status](https://img.shields.io/badge/status-在研原型-orange)
 
-> ← [返回个人主页](https://white01236.github.io/-white01236.github.io/) ｜ 同系列项目：[CodeLoom](https://github.com/white01236/codeloom) · [GeoKB](https://github.com/white01236/geokb) · [GeoPipe](https://github.com/white01236/geotoolbox)
+> [在线体验 ↗](https://codeloom-learn.app.workbuddy.host/?sharecode=H3UHFJ77XE) ｜ ← [返回个人主页](https://white01236.github.io/-white01236.github.io/) ｜ 同系列项目：[CodeLoom](https://github.com/white01236/codeloom) · [GeoKB](https://github.com/white01236/geokb) · [GeoPipe](https://github.com/white01236/geotoolbox)
 
 面向 C++ / Python / Java 的交互式练习与判题平台最小可用版本（MVP）。零第三方依赖，Python 标准库即可启动，适配「先跑通单语言判题闭环」的实施路线。
 
