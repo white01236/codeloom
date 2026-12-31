@@ -13,8 +13,8 @@ def load_problems(path: Path = PROBLEMS_FILE) -> list[dict]:
 
 
 def public_problem(problem: dict) -> dict:
-    """返回前端可见的题目信息，剔除判题用例。"""
-    return {k: v for k, v in problem.items() if k != "test_cases"}
+    """返回前端可见的题目信息（学习平台模式：测试用例输入与期望输出对学员可见）。"""
+    return problem
 
 
 def get_problem(problem_id: str, problems: list[dict] | None = None) -> dict | None:

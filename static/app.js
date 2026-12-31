@@ -167,6 +167,16 @@
     $('p-output').textContent = p.output_format;
     $('p-sample-in').textContent = p.sample_input;
     $('p-sample-out').textContent = p.sample_output;
+    var cases = p.test_cases || [];
+    $('p-case-count').textContent = cases.length;
+    $('p-cases').innerHTML = cases.map(function (tc, i) {
+      return '<div class="case-item">' +
+        '<h5>用例 ' + (i + 1) + '</h5>' +
+        '<div class="case-io"><div class="case-label">输入</div><pre>' + esc(tc.input) + '</pre></div>' +
+        '<div class="case-io"><div class="case-label">期望输出</div><pre>' + esc(tc.expected) + '</pre></div>' +
+        '</div>';
+    }).join('');
+    $('cases-box').open = false;
     $('p-hint').textContent = p.hint;
     $('p-approach').textContent = p.approach;
     $('hint-box').open = false;

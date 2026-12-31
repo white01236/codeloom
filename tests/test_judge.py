@@ -79,9 +79,13 @@ class JudgeTest(unittest.TestCase):
         res = judge.judge(self.ndvi, "cpp", code)
         self.assertTrue(res["passed"], res)
 
-    def test_public_problem_hides_test_cases(self):
+    def test_public_problem_exposes_test_cases(self):
+        """学习平台模式：用例输入与期望输出对学员可见。"""
         pub = problems.public_problem(self.ndvi)
-        self.assertNotIn("test_cases", pub)
+        self.assertTrue(pub["test_cases"])
+        for tc in pub["test_cases"]:
+            self.assertIn("input", tc)
+            self.assertIn("expected", tc)
         self.assertIn("hint", pub)
 
     def test_normalize_output_trailing_spaces(self):
