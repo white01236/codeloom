@@ -205,7 +205,12 @@
 
     var html = '';
     if (result.compile_error) {
-      html += '<div class="error-box"><strong>编译错误</strong>\n' + esc(result.compile_error) + '</div>';
+      var info = result.compile_info || {};
+      var head = '<strong>编译错误</strong>';
+      if (info.label) head += '<span class="compile-tag">' + esc(info.label) +
+        (info.line ? ' · 第 ' + info.line + ' 行附近' : '') + '</span>';
+      html += '<div class="error-box">' + head + '\n' + esc(result.compile_error) + '</div>';
+      if (info.hint) html += '<div class="side-note hint">💡 ' + esc(info.hint) + '</div>';
     }
     (result.cases || []).forEach(function (c) {
       html += '<div class="case-row ' + (c.passed ? 'pass' : 'fail') + '">' +

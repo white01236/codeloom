@@ -120,6 +120,48 @@ class JudgeTest(unittest.TestCase):
             self.assertTrue(p["test_cases"])
             self.assertEqual(set(p["starter"]), set(judge.SUPPORTED_LANGUAGES))
 
+    def test_classify_compile_error_python_syntax(self):
+        info = judge.classify_compile_error(
+            "python", '  File "solution.py", line 3\n    print(x\n          ^\nSyntaxError: unexpected EOF while parsing')
+        self.assertEqual(info["category"], "syntax")
+        self.assertEqual(info["line"], 3)
+        self.assertTrue(info["hint"])
+
+    def test_classify_compile_error_cpp_undeclared(self):
+        info = judge.classify_compile_error(
+            "cpp", 'main.cpp:5:10: error: \'n\' was not declared in this scope')
+        self.assertEqual(info["category"], "undeclared")
+        self.assertEqual(info["line"], 5)
+
+    def test_classify_compile_error_java_classname(self):
+        info = judge.classify_compile_error(
+            "java", "Main.java:2: error: class Foo is public, should be declared in a file named Foo.java")
+        self.assertEqual(info["category"], "classname")
+        self.assertEqual(info["line"], 2)
+
+    def test_classify_compile_error_unknown_falls_back(self):
+        info = judge.classify_compile_error("cpp", "some totally unknown diagnostic text")
+        self.assertEqual(info["category"], "other")
+        self.assertIsNone(info["line"])
+        self.assertTrue(info["hint"])
+
+    @unittest.skipUnless(shutil.which("javac"), "需要 javac")
+    def test_compile_error_returns_info_in_judge(self):
+        problem = problems.get_problem("hello_rs")
+        res = judge.judge(problem, "java", "public class Foo {\n  public static void main(String[] a) {}\n}\n")
+        self.assertFalse(res["passed"])
+        self.assertTrue(res["compile_error"])
+        self.assertIsNotNone(res["compile_info"])
+        self.assertEqual(res["compile_info"]["category"], "classname")
+        self.assertIn("编译失败 ·", res["message"])
+
+    def test_python_syntax_error_surfaces_in_runtime(self):
+        problem = problems.get_problem("hello_rs")
+        res = judge.judge(problem, "python", "print('x'\n")
+        self.assertFalse(res["passed"])
+        self.assertFalse(res["compile_error"])
+        self.assertIn("SyntaxError", res["runtime_error"])
+
 
 if __name__ == "__main__":
     unittest.main()
