@@ -195,16 +195,16 @@
     "sample_output": "urban",
     "test_cases": [
       {
+        "input": "0.7 0.4\n",
+        "expected": "urban"
+      },
+      {
         "input": "0.3 0.5\n",
         "expected": "water"
       },
       {
         "input": "0.4 0.3\n",
         "expected": "bare"
-      },
-      {
-        "input": "0.7 0.4\n",
-        "expected": "urban"
       },
       {
         "input": "0.9 0.2\n",

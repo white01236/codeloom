@@ -124,6 +124,23 @@ class JudgeTest(unittest.TestCase):
             self.assertTrue(p["test_cases"])
             self.assertEqual(set(p["starter"]), set(judge.SUPPORTED_LANGUAGES))
 
+    def test_sample_matches_first_test_case(self):
+        """题库一致性：样例输入/输出必须与第一个用例一致。"""
+        for p in problems.load_problems():
+            first = p["test_cases"][0]
+            self.assertEqual(p["sample_input"], first["input"].rstrip("\n"), p["id"])
+            self.assertEqual(p["sample_output"], first["expected"], p["id"])
+
+    def test_reference_solutions_pass_all_cases(self):
+        """标准解法库：每道题的 Python 标准解法须通过全部测试用例。"""
+        solutions = Path(__file__).resolve().parent.parent / "solutions" / "python"
+        for p in problems.load_problems():
+            sol = solutions / f"{p['id']}.py"
+            self.assertTrue(sol.is_file(), f"缺少标准解法：{sol.name}")
+            code = sol.read_text(encoding="utf-8")
+            res = judge.judge(p, "python", code)
+            self.assertTrue(res["passed"], f"{p['id']} 未全部通过：{res}")
+
     def test_classify_compile_error_python_syntax(self):
         info = judge.classify_compile_error(
             "python", '  File "solution.py", line 3\n    print(x\n          ^\nSyntaxError: unexpected EOF while parsing')
