@@ -1500,5 +1500,499 @@
       "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main() {\n    int n, target; cin >> n >> target;\n    vector<int> vals(n);\n    for (int i = 0; i < n; i++) cin >> vals[i];\n    // 排序 + 双指针\n    return 0;\n}\n"
     },
     "solution_steps": "① 数组升序排序；② 固定第一个数 vals[i]，need = target - vals[i]；③ 在 (i, n-1] 区间用左右双指针找两数之和：和小于 need 左移 lo，大于右移 hi，恰好相等输出 yes；④ i 枚举到 n-3 仍未找到输出 no。时间复杂度 O(n²)；n 很小时三重循环 O(n³) 也可通过。"
+  },
+  {
+    "id": "climbing_stairs",
+    "title": "爬楼梯",
+    "level": "面试高频",
+    "difficulty": "简单",
+    "tags": [
+      "动态规划",
+      "斐波那契"
+    ],
+    "statement": "你在爬一个 n 阶的楼梯，每次可以爬 1 阶或 2 阶，问有多少种不同的爬法。（1 ≤ n ≤ 40）",
+    "input_format": "一个整数 n。",
+    "output_format": "一个整数：不同爬法总数。",
+    "sample_input": "5",
+    "sample_output": "8",
+    "test_cases": [
+      {
+        "input": "5\n",
+        "expected": "8"
+      },
+      {
+        "input": "1\n",
+        "expected": "1"
+      },
+      {
+        "input": "2\n",
+        "expected": "2"
+      },
+      {
+        "input": "10\n",
+        "expected": "89"
+      },
+      {
+        "input": "20\n",
+        "expected": "10946"
+      }
+    ],
+    "hint": "f(n) = f(n-1) + f(n-2)：最后一步要么从 n-1 阶迈 1 步，要么从 n-2 阶迈 2 步。",
+    "approach": "斐波那契式递推，两个滚动变量 O(n) 时间 O(1) 空间。",
+    "solution_steps": "① 定义 f(n) 为爬到第 n 阶的方法数；② 递推关系 f(n) = f(n-1) + f(n-2)——最后一步要么从 n-1 阶迈 1 步、要么从 n-2 阶迈 2 步；③ 边界 f(1)=1、f(2)=2；④ 用两个滚动变量迭代到 n，避免递归重复计算超时；⑤ 输出 f(n)。时间复杂度 O(n)，空间 O(1)。",
+    "starter": {
+      "python": "n = int(input())\n# f(n) = f(n-1) + f(n-2)，滚动变量迭代\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // f(n) = f(n-1) + f(n-2)\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    // f(n) = f(n-1) + f(n-2)\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "stock_profit",
+    "title": "买卖股票的最佳时机",
+    "level": "面试高频",
+    "difficulty": "简单",
+    "tags": [
+      "动态规划",
+      "一次遍历"
+    ],
+    "statement": "给定 n 天的股票价格，只允许完成一次交易（先买后卖），求最大利润。无法获利则输出 0。",
+    "input_format": "第一行整数 n；第二行 n 个整数。",
+    "output_format": "一个整数：最大利润。",
+    "sample_input": "6\n7 1 5 3 6 4",
+    "sample_output": "5",
+    "test_cases": [
+      {
+        "input": "6\n7 1 5 3 6 4\n",
+        "expected": "5"
+      },
+      {
+        "input": "5\n7 6 4 3 1\n",
+        "expected": "0"
+      },
+      {
+        "input": "1\n5\n",
+        "expected": "0"
+      },
+      {
+        "input": "4\n2 10 1 8\n",
+        "expected": "8"
+      }
+    ],
+    "hint": "遍历时维护历史最低买入价，当前价减最低价即为当下可能的最大利润。",
+    "approach": "一次遍历 O(n)：前缀最小值 + 当前差值取最大。",
+    "solution_steps": "① 维护 mn = 到当前为止的最低买入价，best = 0；② 逐日扫描：当前价 p 卖出的利润是 p - mn，用它更新 best；③ 再用 p 更新 mn——必须先算利润再更新最低价，顺序反了会用当天价买当天卖；④ best 初始为 0，天然覆盖「一直跌无法获利」的情况。时间复杂度 O(n)，空间 O(1)。",
+    "starter": {
+      "python": "n = int(input())\nprices = list(map(int, input().split()))\n# 维护历史最低价与最大利润\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] prices = new int[n];\n        for (int i = 0; i < n; i++) prices[i] = sc.nextInt();\n        // 维护历史最低价与最大利润\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    vector<int> prices(n);\n    for (int i = 0; i < n; i++) cin >> prices[i];\n    // 维护历史最低价与最大利润\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "single_number",
+    "title": "只出现一次的数字",
+    "level": "面试高频",
+    "difficulty": "简单",
+    "tags": [
+      "位运算",
+      "异或"
+    ],
+    "statement": "数组中除一个元素只出现一次外，其余元素都出现两次，找出那个只出现一次的元素。",
+    "input_format": "第一行整数 n（n 为奇数）；第二行 n 个整数。",
+    "output_format": "一个整数：只出现一次的元素。",
+    "sample_input": "5\n2 2 1 3 3",
+    "sample_output": "1",
+    "test_cases": [
+      {
+        "input": "5\n2 2 1 3 3\n",
+        "expected": "1"
+      },
+      {
+        "input": "3\n4 1 4\n",
+        "expected": "1"
+      },
+      {
+        "input": "1\n7\n",
+        "expected": "7"
+      },
+      {
+        "input": "7\n5 3 5 9 3 8 8\n",
+        "expected": "9"
+      }
+    ],
+    "hint": "异或三性质：x^x=0、x^0=x、交换结合律——成对数全部抵消。",
+    "approach": "全体异或 O(n) 时间 O(1) 空间；哈希计数也可但要额外空间。",
+    "solution_steps": "① 利用异或性质：x^x=0、x^0=x，且异或满足交换律和结合律；② 把所有数异或在一起：成对出现的数无论顺序如何都两两抵消为 0；③ 累积结果就是只出现一次的那个数；④ 输出结果。时间复杂度 O(n)，空间 O(1)——比哈希表计数省掉全部额外空间。",
+    "starter": {
+      "python": "n = int(input())\nvals = list(map(int, input().split()))\n# 全体异或\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // 全体异或\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    // 全体异或\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "majority_element",
+    "title": "多数元素",
+    "level": "面试高频",
+    "difficulty": "简单",
+    "tags": [
+      "摩尔投票",
+      "计数"
+    ],
+    "statement": "找出数组中出现次数超过 ⌊n/2⌋ 次的多数元素（题目保证存在）。",
+    "input_format": "第一行整数 n；第二行 n 个整数。",
+    "output_format": "一个整数：多数元素。",
+    "sample_input": "5\n3 3 4 2 3",
+    "sample_output": "3",
+    "test_cases": [
+      {
+        "input": "5\n3 3 4 2 3\n",
+        "expected": "3"
+      },
+      {
+        "input": "3\n1 1 2\n",
+        "expected": "1"
+      },
+      {
+        "input": "7\n2 2 1 1 1 2 2\n",
+        "expected": "2"
+      },
+      {
+        "input": "1\n9\n",
+        "expected": "9"
+      }
+    ],
+    "hint": "Boyer-Moore 投票：候选者遇相同 +1、不同 -1，票数归零就换候选；多数元素票数过半必然存活到最后。",
+    "approach": "摩尔投票 O(n) 时间 O(1) 空间；排序后取中位数也可。",
+    "solution_steps": "① 维护候选者 cand 与票数 cnt，初始 cnt=0；② 逐个扫描：cnt==0 时把当前元素设为候选者；与候选相同则 cnt+1，不同则 cnt-1；③ 扫描结束时的 cand 即多数元素——多数元素票数超过一半，任何「两两对消」都消耗不完它的票；④ 输出 cand。时间复杂度 O(n)，空间 O(1)，一次遍历不占额外内存。",
+    "starter": {
+      "python": "n = int(input())\nvals = list(map(int, input().split()))\n# Boyer-Moore 摩尔投票\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // Boyer-Moore 摩尔投票\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    // Boyer-Moore 摩尔投票\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "big_number_add",
+    "title": "大数加法",
+    "level": "面试高频",
+    "difficulty": "中等",
+    "tags": [
+      "字符串",
+      "高精度",
+      "模拟"
+    ],
+    "statement": "计算两个非负大整数的和。数字长度可达 1000 位，超出所有整型范围，必须按字符串处理。",
+    "input_format": "两行，每行一个非负整数字符串。",
+    "output_format": "一行：两数之和。",
+    "sample_input": "5\n3",
+    "sample_output": "8",
+    "test_cases": [
+      {
+        "input": "5\n3\n",
+        "expected": "8"
+      },
+      {
+        "input": "123456789123456789\n987654321987654321\n",
+        "expected": "1111111111111111110"
+      },
+      {
+        "input": "99999999999999999999\n1\n",
+        "expected": "100000000000000000000"
+      },
+      {
+        "input": "0\n0\n",
+        "expected": "0"
+      }
+    ],
+    "hint": "从最低位开始逐位相加并保存进位；循环条件是「任一指针没走完 或 还有进位」。",
+    "approach": "模拟竖式加法 O(max(m,n))；指针从末尾向前走，最后反转结果。",
+    "solution_steps": "① 两个指针 i、j 分别从 a、b 的末尾出发，carry = 0；② 每轮把对应位（越界按 0）与 carry 相加得 s；③ 个位 digit = s % 10 拼进结果，新进位 carry = s // 10；④ 循环条件写「i≥0 或 j≥0 或 carry>0」——最后一个进位也要单独成位（如 99…9 + 1）；⑤ 把结果反转后输出。时间复杂度 O(max(m,n))。Python 虽可用 int 大数直接加，但面试考的就是竖式模拟，其他语言没有大数时这是唯一解法。",
+    "starter": {
+      "python": "a = input().strip()\nb = input().strip()\n# 从末尾逐位相加，维护进位\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String a = sc.next(), b = sc.next();\n        // 从末尾逐位相加，维护进位\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\nusing namespace std;\nint main() {\n    string a, b; cin >> a >> b;\n    // 从末尾逐位相加，维护进位\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "no_repeat_substr",
+    "title": "最长无重复字符子串",
+    "level": "面试高频",
+    "difficulty": "中等",
+    "tags": [
+      "滑动窗口",
+      "哈希"
+    ],
+    "statement": "给定一个只含小写字母的字符串，求不含重复字符的最长子串的长度。",
+    "input_format": "一行字符串（长度 ≤ 10^5）。",
+    "output_format": "一个整数：最长无重复子串的长度。",
+    "sample_input": "abcabcbb",
+    "sample_output": "3",
+    "test_cases": [
+      {
+        "input": "abcabcbb\n",
+        "expected": "3"
+      },
+      {
+        "input": "bbbbb\n",
+        "expected": "1"
+      },
+      {
+        "input": "pwwkew\n",
+        "expected": "3"
+      },
+      {
+        "input": "dvdf\n",
+        "expected": "3"
+      },
+      {
+        "input": "abcdef\n",
+        "expected": "6"
+      }
+    ],
+    "hint": "滑动窗口：右指针扩张，遇到窗口内重复字符时，左指针直接跳到该字符上次出现位置的下一位。",
+    "approach": "滑动窗口 + 哈希记录每个字符最后出现位置，O(n)。",
+    "solution_steps": "① left 为窗口左边界，last 记录每个字符最后出现的下标；② 右指针逐字符扩张：若 ch 在窗口内出现过（判据是 last[ch] ≥ left，不能只查字典里有没有），把 left 跳到 last[ch] + 1；③ 每步用 i - left + 1 更新答案；④ 「last[ch] ≥ left」这个条件是关键：像 dvdf，d 在窗口外出现过一次，跳错 left 就会算成 2 而不是 3。时间复杂度 O(n)，空间 O(字符集大小)。",
+    "starter": {
+      "python": "s = input().strip()\n# 滑动窗口 + 字符最后出现位置\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.next();\n        // 滑动窗口 + 字符最后出现位置\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\nusing namespace std;\nint main() {\n    string s; cin >> s;\n    // 滑动窗口 + 字符最后出现位置\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "permutations",
+    "title": "全排列",
+    "level": "面试高频",
+    "difficulty": "中等",
+    "tags": [
+      "回溯",
+      "递归"
+    ],
+    "statement": "输入 n 个互不相同的整数，按字典序输出它们的全部排列，每行一个（1 ≤ n ≤ 6）。",
+    "input_format": "第一行整数 n；第二行 n 个互不相同的整数。",
+    "output_format": "n! 行，每行一个排列，整数间空格分隔，按字典序。",
+    "sample_input": "3\n1 2 3",
+    "sample_output": "1 2 3\n1 3 2\n2 1 3\n2 3 1\n3 1 2\n3 2 1",
+    "test_cases": [
+      {
+        "input": "3\n1 2 3\n",
+        "expected": "1 2 3\n1 3 2\n2 1 3\n2 3 1\n3 1 2\n3 2 1"
+      },
+      {
+        "input": "1\n9\n",
+        "expected": "9"
+      },
+      {
+        "input": "2\n5 7\n",
+        "expected": "5 7\n7 5"
+      },
+      {
+        "input": "3\n2 1 3\n",
+        "expected": "1 2 3\n1 3 2\n2 1 3\n2 3 1\n3 1 2\n3 2 1"
+      }
+    ],
+    "hint": "回溯：每层从未使用的数中按升序挑一个放入路径，路径满了就记录并回退；先排序保证字典序。",
+    "approach": "回溯 O(n·n!)；Python 也可用 itertools.permutations，但面试要求能手写回溯。",
+    "solution_steps": "① 先把输入排序——之后每层按序挑选，生成的排列自然按字典序输出；② 回溯模板：选一个未使用的数 → 标记 used、加入路径 → 递归下一层 → 撤销标记、弹出路径；③ 路径长度等于 n 时输出当前排列并回退；④ 结束时所有 n! 个排列已按字典序收集完毕。时间复杂度 O(n·n!)。面试要点：标记数组 vs 交换法两种实现都要会讲。",
+    "starter": {
+      "python": "n = int(input())\nvals = sorted(map(int, input().split()))\nused = [False] * n\npath, out = [], []\n# 回溯：used 标记 + path 路径\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] vals = new int[n];\n        for (int i = 0; i < n; i++) vals[i] = sc.nextInt();\n        Arrays.sort(vals);\n        // 回溯：boolean[] used + path\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    vector<int> vals(n);\n    for (int i = 0; i < n; i++) cin >> vals[i];\n    sort(vals.begin(), vals.end());\n    // 回溯：used 标记 + path\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "generate_parentheses",
+    "title": "括号生成",
+    "level": "面试高频",
+    "difficulty": "中等",
+    "tags": [
+      "回溯",
+      "剪枝"
+    ],
+    "statement": "输入整数 n，生成所有由 n 对括号组成、且括号合法（每个右括号都有匹配的左括号）的字符串，按字典序每行输出一个（1 ≤ n ≤ 8）。",
+    "input_format": "一个整数 n。",
+    "output_format": "若干行：所有合法括号串，按字典序。",
+    "sample_input": "2",
+    "sample_output": "(())\n()()",
+    "test_cases": [
+      {
+        "input": "2\n",
+        "expected": "(())\n()()"
+      },
+      {
+        "input": "1\n",
+        "expected": "()"
+      },
+      {
+        "input": "3\n",
+        "expected": "((()))\n(()())\n(())()\n()(())\n()()()"
+      }
+    ],
+    "hint": "回溯两个剪枝条件：左括号没用完可以加 '('；已放的右括号数小于左括号数才能加 ')'。",
+    "approach": "回溯剪枝，卡特兰数个结果；先 '(' 后 ')' 的递归顺序恰好生成字典序。",
+    "solution_steps": "① 回溯状态：当前串 s、已用左括号数 open、已用右括号数 close；② 剪枝一：open < n 时可以追加 '('；③ 剪枝二：close < open 时才能追加 ')'——右括号永远不能领先左括号，这是合法性的全部来源；④ len(s) == 2n 时收集结果；⑤ 每层先尝试 '(' 再尝试 ')'，生成的串天然按字典序。结果个数为卡特兰数 C(n)。时间复杂度 O(C(n)×n)。",
+    "starter": {
+      "python": "n = int(input())\nout = []\n# dfs(s, open_cnt, close_cnt)\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // dfs(s, openCnt, closeCnt)\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    // dfs(s, openCnt, closeCnt)\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "lru_cache",
+    "title": "LRU 缓存",
+    "level": "面试高频",
+    "difficulty": "中等",
+    "tags": [
+      "设计",
+      "哈希",
+      "双向链表"
+    ],
+    "statement": "实现一个容量为 c 的 LRU（最近最少使用）缓存：get k 返回键对应的值（不存在输出 -1）；put k v 写入键值对（容量超限时淘汰最久未使用的键）。get 或 put 都算一次「使用」。",
+    "input_format": "第一行两个整数 c q（1 ≤ c ≤ 100）；接下来 q 行，每行为 put k v 或 get k。",
+    "output_format": "每个 get 操作输出一行：对应的值或 -1。",
+    "sample_input": "2 9\nput 1 1\nput 2 2\nget 1\nput 3 3\nget 2\nput 4 4\nget 1\nget 3\nget 4",
+    "sample_output": "1\n-1\n-1\n3\n4",
+    "test_cases": [
+      {
+        "input": "2 9\nput 1 1\nput 2 2\nget 1\nput 3 3\nget 2\nput 4 4\nget 1\nget 3\nget 4\n",
+        "expected": "1\n-1\n-1\n3\n4"
+      },
+      {
+        "input": "1 5\nput 5 5\nget 5\nput 6 6\nget 5\nget 6\n",
+        "expected": "5\n-1\n6"
+      },
+      {
+        "input": "2 3\nget 1\nput 1 10\nget 1\n",
+        "expected": "-1\n10"
+      }
+    ],
+    "hint": "哈希表 + 双向链表：哈希表 O(1) 定位，双向链表维护使用顺序（头部最新、尾部最旧）。Python 可直接用 OrderedDict。",
+    "approach": "OrderedDict 模拟：move_to_end 标记最新，popitem(last=False) 淘汰最旧，均摊 O(1)。",
+    "solution_steps": "① 用 OrderedDict 当缓存：它同时具备哈希表的 O(1) 定位和「记住键序」的能力，等价于哈希表+双向链表；② put 已存在的键：move_to_end(k) 移到尾部（标记最新）再更新值；新键：写入尾部，若长度超过 c 则 popitem(last=False) 淘汰头部——头部是最久未使用的；③ get 命中：先 move_to_end(k) 再返回值；未命中输出 -1；④ 关键细节：get 和 put 已存在的键都要 move_to_end，这是 LRU 区别于 FIFO 的地方（样例里 get 1 后再淘汰的是 2 而不是 1）。每种操作均摊 O(1)。",
+    "starter": {
+      "python": "from collections import OrderedDict\nc, q = map(int, input().split())\n# OrderedDict: move_to_end / popitem(last=False)\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int c = sc.nextInt(), q = sc.nextInt();\n        // LinkedHashMap 或手写哈希表 + 双向链表\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\nusing namespace std;\nint main() {\n    int c, q; cin >> c >> q;\n    // 手写哈希表 + 双向链表\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "rain_water",
+    "title": "接雨水",
+    "level": "面试高频",
+    "difficulty": "进阶",
+    "tags": [
+      "双指针",
+      "前后缀最大值"
+    ],
+    "statement": "给定 n 根宽度为 1 的柱子的高度，下雨后柱子之间能接住多少单位的雨水？",
+    "input_format": "第一行整数 n（n ≤ 10^5）；第二行 n 个非负整数（柱高）。",
+    "output_format": "一个整数：接水总量。",
+    "sample_input": "12\n0 1 0 2 1 0 1 3 2 1 2 1",
+    "sample_output": "6",
+    "test_cases": [
+      {
+        "input": "12\n0 1 0 2 1 0 1 3 2 1 2 1\n",
+        "expected": "6"
+      },
+      {
+        "input": "6\n4 2 0 3 2 5\n",
+        "expected": "9"
+      },
+      {
+        "input": "3\n3 0 3\n",
+        "expected": "3"
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "expected": "0"
+      }
+    ],
+    "hint": "每个位置能接的水 = min(左侧最高柱, 右侧最高柱) - 自身高度。双指针从两端收拢，矮的一侧先结算。",
+    "approach": "双指针 O(n) 时间 O(1) 空间；前后缀最大值数组 O(n) 空间也可，面试先讲后者再讲前者。",
+    "solution_steps": "① 核心结论：位置 i 的接水量 = min(左边最高, 右边最高) - h[i]，最小值为负则记 0；② 双指针 left/right 从两端出发，lm、rm 分别记录已扫过部分的最高柱；③ 哪侧最大值更小就结算哪侧：h[left] < h[right] 时，左边的水位由 lm 决定（右侧存在更高的挡板），water += lm - h[left]（负则跳过）后 left 前移；④ 对称处理右侧；⑤ 两指针相遇结束。时间复杂度 O(n)，空间 O(1)——比前后缀数组少一次遍历和 O(n) 空间。",
+    "starter": {
+      "python": "n = int(input())\nh = list(map(int, input().split()))\n# 双指针：哪侧最高柱更矮就结算哪侧\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] h = new int[n];\n        for (int i = 0; i < n; i++) h[i] = sc.nextInt();\n        // 双指针\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    vector<int> h(n);\n    for (int i = 0; i < n; i++) cin >> h[i];\n    // 双指针\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "edit_distance",
+    "title": "编辑距离",
+    "level": "面试高频",
+    "difficulty": "进阶",
+    "tags": [
+      "动态规划",
+      "二维DP"
+    ],
+    "statement": "给定两个字符串 a、b，求把 a 变成 b 所需的最少编辑操作次数。每次操作为：插入一个字符、删除一个字符或替换一个字符。",
+    "input_format": "两行，各一个字符串（长度 ≤ 1000）。",
+    "output_format": "一个整数：最小编辑距离。",
+    "sample_input": "horse\nros",
+    "sample_output": "3",
+    "test_cases": [
+      {
+        "input": "horse\nros\n",
+        "expected": "3"
+      },
+      {
+        "input": "intention\nexecution\n",
+        "expected": "5"
+      },
+      {
+        "input": "abc\nabc\n",
+        "expected": "0"
+      },
+      {
+        "input": "abcd\nefg\n",
+        "expected": "4"
+      }
+    ],
+    "hint": "dp[i][j] = a 前 i 个字符变成 b 前 j 个字符的最少操作数；末尾字符相等直接继承左上角，否则「替换/删除/插入」三选一取最小。",
+    "approach": "经典二维 DP O(m×n)；可滚动数组优化到 O(n) 空间，面试常问这个优化。",
+    "solution_steps": "① 定义 dp[i][j]：a 的前 i 个字符变成 b 的前 j 个字符的最少操作数；② 边界：dp[i][0]=i（删光 a 的前 i 个）、dp[0][j]=j（插入 b 的前 j 个）；③ 转移：a[i-1]==b[j-1] 时直接继承 dp[i][j]=dp[i-1][j-1]（无需操作）；否则取三者最小加一——替换 dp[i-1][j-1]、删除 dp[i-1][j]、插入 dp[i][j-1]；④ 答案 dp[m][n]。时间复杂度 O(m×n)，空间可用滚动数组优化到 O(n)。",
+    "starter": {
+      "python": "a = input()\nb = input()\n# dp[i][j]: a 前 i 个字符 -> b 前 j 个字符的最少操作数\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String a = sc.next(), b = sc.next();\n        // dp[i][j]: a 前 i 个字符 -> b 前 j 个字符\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\nusing namespace std;\nint main() {\n    string a, b; cin >> a >> b;\n    // dp[i][j]: a 前 i 个字符 -> b 前 j 个字符\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "longest_palindrome",
+    "title": "最长回文子串",
+    "level": "面试高频",
+    "difficulty": "进阶",
+    "tags": [
+      "中心扩展",
+      "字符串"
+    ],
+    "statement": "给定字符串 s，输出它的最长回文子串；若有多个长度相同的，输出最左边那个。",
+    "input_format": "一行字符串（长度 ≤ 2000）。",
+    "output_format": "一行：最长回文子串。",
+    "sample_input": "babad",
+    "sample_output": "bab",
+    "test_cases": [
+      {
+        "input": "babad\n",
+        "expected": "bab"
+      },
+      {
+        "input": "cbbd\n",
+        "expected": "bb"
+      },
+      {
+        "input": "a\n",
+        "expected": "a"
+      },
+      {
+        "input": "forgeeksskeegfor\n",
+        "expected": "geeksskeeg"
+      }
+    ],
+    "hint": "中心扩展：以每个字符（奇数长度）和每对相邻位置（偶数长度）为中心向两边扩，记录最长者。",
+    "approach": "中心扩展 O(n²) 时间 O(1) 空间；Manacher 算法可到 O(n) 但面试手写一般不要求。",
+    "solution_steps": "① 枚举全部 2n-1 个回文中心：n 个字符中心（奇数长度回文）+ n-1 个相邻字符间隙中心（偶数长度回文）；② 每个中心向两侧扩展，条件是 s[l]==s[r] 且不越界，失败即停；③ 记录当前最长回文的左右端点——用「严格大于」比较新长度，保证并列长度时保留中心靠前（最左）的那个；④ 输出 s[best_l : best_r+1]。时间复杂度 O(n²)，空间 O(1)；n=1 等边界自然覆盖。",
+    "starter": {
+      "python": "s = input().strip()\n# 枚举 2n-1 个中心，向两侧扩展\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.next();\n        // 枚举 2n-1 个中心，向两侧扩展\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\nusing namespace std;\nint main() {\n    string s; cin >> s;\n    // 枚举 2n-1 个中心，向两侧扩展\n    return 0;\n}\n"
+    }
   }
 ]

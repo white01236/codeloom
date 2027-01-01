@@ -41,6 +41,6 @@ def get_problem(problem_id: str, problems: list[dict] | None = None) -> dict | N
 
 def levels(problems: list[dict]) -> list[str]:
     order = ["语法基础", "栈与队列", "链表与堆", "哈希与矩阵", "树与图搜索",
-             "双指针与窗口", "二分与排序", "动态规划", "遥感实战"]
+             "双指针与窗口", "二分与排序", "动态规划", "面试高频", "遥感实战"]
     found = {p["level"] for p in problems}
     return [x for x in order if x in found] + sorted(found - set(order))
