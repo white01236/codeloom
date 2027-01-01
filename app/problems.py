@@ -1,4 +1,4 @@
-"""题库加载与题目视图（不向前端暴露测试用例）。"""
+"""题库加载与题目视图（学习平台模式：测试用例输入与期望输出对学员可见）。"""
 
 import json
 from pathlib import Path
@@ -26,6 +26,7 @@ def get_problem(problem_id: str, problems: list[dict] | None = None) -> dict | N
 
 
 def levels(problems: list[dict]) -> list[str]:
-    order = ["语法基础", "数据结构", "遥感实战"]
+    order = ["语法基础", "栈与队列", "链表与堆", "哈希与矩阵", "树与图搜索",
+             "双指针与窗口", "二分与排序", "动态规划", "遥感实战"]
     found = {p["level"] for p in problems}
     return [x for x in order if x in found] + sorted(found - set(order))

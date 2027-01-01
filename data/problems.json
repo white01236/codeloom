@@ -110,7 +110,7 @@
   {
     "id": "two_sum",
     "title": "像元配对：两数之和",
-    "level": "数据结构",
+    "level": "哈希与矩阵",
     "tags": [
       "哈希表",
       "数组"
@@ -146,7 +146,7 @@
   {
     "id": "pixel_max",
     "title": "影像矩阵最大值定位",
-    "level": "数据结构",
+    "level": "哈希与矩阵",
     "tags": [
       "二维数组",
       "遍历"
@@ -298,7 +298,7 @@
   {
     "id": "histogram_peak",
     "title": "灰度直方图峰值",
-    "level": "数据结构",
+    "level": "哈希与矩阵",
     "difficulty": "中等",
     "tags": [
       "直方图",
@@ -382,17 +382,32 @@
     "title": "地名倒序输出",
     "level": "语法基础",
     "difficulty": "简单",
-    "tags": ["字符串", "入门"],
+    "tags": [
+      "字符串",
+      "入门"
+    ],
     "statement": "从标准输入读取一个地名（一行字符串，不含空格），将其按字符逆序输出。",
     "input_format": "一行字符串，表示地名。",
     "output_format": "一行字符串：逆序后的结果。",
     "sample_input": "Nanjing",
     "sample_output": "gnijnaN",
     "test_cases": [
-      { "input": "Nanjing\n", "expected": "gnijnaN" },
-      { "input": "abc\n", "expected": "cba" },
-      { "input": "a\n", "expected": "a" },
-      { "input": "Kunshan\n", "expected": "nahsnuK" }
+      {
+        "input": "Nanjing\n",
+        "expected": "gnijnaN"
+      },
+      {
+        "input": "abc\n",
+        "expected": "cba"
+      },
+      {
+        "input": "a\n",
+        "expected": "a"
+      },
+      {
+        "input": "Kunshan\n",
+        "expected": "nahsnuK"
+      }
     ],
     "hint": "Python 可直接用字符串切片 s[::-1]；Java 用 StringBuilder 的 reverse()；C++ 可用 reverse 或倒序循环拼接。",
     "approach": "读入字符串后逆序输出，时间复杂度 O(n)。",
@@ -407,7 +422,10 @@
     "title": "真彩色三波段均值",
     "level": "语法基础",
     "difficulty": "简单",
-    "tags": ["浮点运算", "遥感"],
+    "tags": [
+      "浮点运算",
+      "遥感"
+    ],
     "float_tolerance": 0.005,
     "statement": "给定某像元的红、绿、蓝三个波段反射率 R、G、B，计算三波段平均值并保留两位小数；本题允许 0.005 的浮点误差。",
     "input_format": "一行三个浮点数：R G B。",
@@ -415,9 +433,18 @@
     "sample_input": "0.3 0.6 0.9",
     "sample_output": "0.60",
     "test_cases": [
-      { "input": "0.3 0.6 0.9\n", "expected": "0.60" },
-      { "input": "1 2 4\n", "expected": "2.33" },
-      { "input": "0.1 0.2 0.4\n", "expected": "0.23" }
+      {
+        "input": "0.3 0.6 0.9\n",
+        "expected": "0.60"
+      },
+      {
+        "input": "1 2 4\n",
+        "expected": "2.33"
+      },
+      {
+        "input": "0.1 0.2 0.4\n",
+        "expected": "0.23"
+      }
     ],
     "hint": "读入三个浮点数求和除以 3，用格式化输出保留两位小数。",
     "approach": "(R + G + B) / 3，格式化输出；浮点容差允许 0.6 与 0.60 等价写法。",
@@ -432,16 +459,29 @@
     "title": "灰度影像二值化",
     "level": "语法基础",
     "difficulty": "简单",
-    "tags": ["阈值分割", "循环", "遥感"],
+    "tags": [
+      "阈值分割",
+      "循环",
+      "遥感"
+    ],
     "statement": "给定阈值 T 与 n 个灰度值，将每个灰度值二值化：大于等于 T 输出 1，否则输出 0。",
     "input_format": "第一行整数 T；第二行整数 n；第三行 n 个灰度值。",
     "output_format": "一行 n 个 0 或 1，空格分隔。",
     "sample_input": "128\n4\n200 100 128 127",
     "sample_output": "1 0 1 0",
     "test_cases": [
-      { "input": "128\n4\n200 100 128 127\n", "expected": "1 0 1 0" },
-      { "input": "0\n2\n0 5\n", "expected": "1 1" },
-      { "input": "255\n2\n255 254\n", "expected": "1 0" }
+      {
+        "input": "128\n4\n200 100 128 127\n",
+        "expected": "1 0 1 0"
+      },
+      {
+        "input": "0\n2\n0 5\n",
+        "expected": "1 1"
+      },
+      {
+        "input": "255\n2\n255 254\n",
+        "expected": "1 0"
+      }
     ],
     "hint": "逐个比较 v >= T 输出 1 否则 0；注意边界值等于阈值时输出 1。",
     "approach": "线性扫描一遍，逐元素与阈值比较后输出。",
@@ -454,20 +494,38 @@
   {
     "id": "stack_bracket",
     "title": "代码括号匹配检验",
-    "level": "数据结构",
+    "level": "栈与队列",
     "difficulty": "中等",
-    "tags": ["栈", "字符串"],
+    "tags": [
+      "栈",
+      "字符串"
+    ],
     "statement": "给定一行仅由 ()[]{} 六种字符组成的字符串，判断括号是否全部正确匹配。正确输出 yes，否则输出 no。",
     "input_format": "一行括号字符串。",
     "output_format": "yes 或 no。",
     "sample_input": "([{}])",
     "sample_output": "yes",
     "test_cases": [
-      { "input": "([{}])\n", "expected": "yes" },
-      { "input": "([)]\n", "expected": "no" },
-      { "input": "(((\n", "expected": "no" },
-      { "input": "{[()]}\n", "expected": "yes" },
-      { "input": "](}\n", "expected": "no" }
+      {
+        "input": "([{}])\n",
+        "expected": "yes"
+      },
+      {
+        "input": "([)]\n",
+        "expected": "no"
+      },
+      {
+        "input": "(((\n",
+        "expected": "no"
+      },
+      {
+        "input": "{[()]}\n",
+        "expected": "yes"
+      },
+      {
+        "input": "](}\n",
+        "expected": "no"
+      }
     ],
     "hint": "用栈：左括号入栈，右括号检查栈顶是否为对应的左括号；最后栈为空才算匹配。",
     "approach": "经典栈匹配，O(n)；用字典保存右括号到左括号的映射，注意取栈顶前先判空。",
@@ -480,18 +538,30 @@
   {
     "id": "sorted_merge",
     "title": "双序列归并",
-    "level": "数据结构",
+    "level": "双指针与窗口",
     "difficulty": "中等",
-    "tags": ["双指针", "归并"],
+    "tags": [
+      "双指针",
+      "归并"
+    ],
     "statement": "给定两个已按升序排列的整数序列，将它们合并成一个升序序列并输出。",
     "input_format": "第一行两个整数 n m；第二行 n 个升序整数；第三行 m 个升序整数。",
     "output_format": "一行 n+m 个升序整数，空格分隔。",
     "sample_input": "3 2\n1 3 5\n2 4",
     "sample_output": "1 2 3 4 5",
     "test_cases": [
-      { "input": "3 2\n1 3 5\n2 4\n", "expected": "1 2 3 4 5" },
-      { "input": "1 1\n10\n-5\n", "expected": "-5 10" },
-      { "input": "2 3\n1 2\n3 4 5\n", "expected": "1 2 3 4 5" }
+      {
+        "input": "3 2\n1 3 5\n2 4\n",
+        "expected": "1 2 3 4 5"
+      },
+      {
+        "input": "1 1\n10\n-5\n",
+        "expected": "-5 10"
+      },
+      {
+        "input": "2 3\n1 2\n3 4 5\n",
+        "expected": "1 2 3 4 5"
+      }
     ],
     "hint": "两个指针 i、j 分别指向两个序列开头，每次取较小者放入结果并前进；最后把剩余部分接上。",
     "approach": "经典双指针归并，O(n+m)；不要用 sort 硬排（虽然也能过），练习归并思想。",
@@ -504,18 +574,30 @@
   {
     "id": "matrix_transpose",
     "title": "影像矩阵转置",
-    "level": "数据结构",
+    "level": "哈希与矩阵",
     "difficulty": "简单",
-    "tags": ["二维数组", "矩阵"],
+    "tags": [
+      "二维数组",
+      "矩阵"
+    ],
     "statement": "给定 rows × cols 的整数矩阵，输出它的转置矩阵（cols × rows）：第 i 行第 j 列变为第 j 行第 i 列。",
     "input_format": "第一行 rows cols；接下来 rows 行，每行 cols 个整数。",
     "output_format": "共 cols 行，每行 rows 个整数，空格分隔。",
     "sample_input": "2 3\n1 2 3\n4 5 6",
     "sample_output": "1 4\n2 5\n3 6",
     "test_cases": [
-      { "input": "2 3\n1 2 3\n4 5 6\n", "expected": "1 4\n2 5\n3 6" },
-      { "input": "1 1\n7\n", "expected": "7" },
-      { "input": "2 2\n1 2\n3 4\n", "expected": "1 3\n2 4" }
+      {
+        "input": "2 3\n1 2 3\n4 5 6\n",
+        "expected": "1 4\n2 5\n3 6"
+      },
+      {
+        "input": "1 1\n7\n",
+        "expected": "7"
+      },
+      {
+        "input": "2 2\n1 2\n3 4\n",
+        "expected": "1 3\n2 4"
+      }
     ],
     "hint": "转置后 b[j][i] = a[i][j]；输出时注意行列互换，每行元素之间用空格分隔。",
     "approach": "直接双层循环按 b[j][i] = a[i][j] 填充新矩阵，O(rows × cols)。",
@@ -530,16 +612,29 @@
     "title": "3×3 均值滤波",
     "level": "遥感实战",
     "difficulty": "中等",
-    "tags": ["卷积窗口", "滤波", "遥感"],
+    "tags": [
+      "卷积窗口",
+      "滤波",
+      "遥感"
+    ],
     "statement": "对 rows × cols 的灰度影像做 3×3 均值滤波：每个像元取以自身为中心的 3×3 邻域（越界部分忽略），输出邻域内像元总和除以有效像元数的整数结果（向下取整，输入均为非负整数）。",
     "input_format": "第一行 rows cols；接下来 rows 行，每行 cols 个非负整数。",
     "output_format": "rows 行，每行 cols 个整数，空格分隔。",
     "sample_input": "2 2\n1 2\n3 4",
     "sample_output": "2 2\n2 2",
     "test_cases": [
-      { "input": "2 2\n1 2\n3 4\n", "expected": "2 2\n2 2" },
-      { "input": "1 1\n5\n", "expected": "5" },
-      { "input": "3 3\n9 0 0\n0 0 0\n0 0 0\n", "expected": "2 1 0\n1 1 0\n0 0 0" }
+      {
+        "input": "2 2\n1 2\n3 4\n",
+        "expected": "2 2\n2 2"
+      },
+      {
+        "input": "1 1\n5\n",
+        "expected": "5"
+      },
+      {
+        "input": "3 3\n9 0 0\n0 0 0\n0 0 0\n",
+        "expected": "2 1 0\n1 1 0\n0 0 0"
+      }
     ],
     "hint": "对每个像元遍历 dr、dr±1 的窗口，统计窗口内的和与个数，用整数除法 sum // cnt 输出。",
     "approach": "枚举每个像元的 3×3 窗口并裁剪边界，O(rows × cols × 9)；数据量大时可改用二维前缀和优化。",
@@ -554,16 +649,29 @@
     "title": "分类图各类像元统计",
     "level": "遥感实战",
     "difficulty": "简单",
-    "tags": ["计数", "分类", "遥感"],
+    "tags": [
+      "计数",
+      "分类",
+      "遥感"
+    ],
     "statement": "一幅分类图中每个像元用类别码表示：1=water、2=bare、3=urban、4=vegetation。给定 n 个像元的类别码，按顺序输出四类像元的数量，空格分隔。",
     "input_format": "第一行整数 n；第二行 n 个整数（取值 1~4）。",
     "output_format": "一行四个整数：water bare urban vegetation 的数量，空格分隔。",
     "sample_input": "5\n1 2 2 4 1",
     "sample_output": "2 2 0 1",
     "test_cases": [
-      { "input": "5\n1 2 2 4 1\n", "expected": "2 2 0 1" },
-      { "input": "1\n3\n", "expected": "0 0 1 0" },
-      { "input": "6\n4 4 4 4 4 4\n", "expected": "0 0 0 6" }
+      {
+        "input": "5\n1 2 2 4 1\n",
+        "expected": "2 2 0 1"
+      },
+      {
+        "input": "1\n3\n",
+        "expected": "0 0 1 0"
+      },
+      {
+        "input": "6\n4 4 4 4 4 4\n",
+        "expected": "0 0 0 6"
+      }
     ],
     "hint": "开一个长度为 5 的计数数组，cnt[类别]++，最后按 1~4 顺序输出。",
     "approach": "桶计数 O(n)，输出前四个桶。",
@@ -576,19 +684,34 @@
   {
     "id": "lis",
     "title": "最长递增观测序列",
-    "level": "算法进阶",
+    "level": "动态规划",
     "difficulty": "进阶",
-    "tags": ["动态规划", "子序列"],
+    "tags": [
+      "动态规划",
+      "子序列"
+    ],
     "statement": "给定 n 个按时间排列的观测值，求严格递增的最长子序列长度（不要求连续）。",
     "input_format": "第一行整数 n；第二行 n 个整数。",
     "output_format": "一个整数：最长严格递增子序列的长度。",
     "sample_input": "5\n1 3 2 4 5",
     "sample_output": "4",
     "test_cases": [
-      { "input": "5\n1 3 2 4 5\n", "expected": "4" },
-      { "input": "4\n5 4 3 2\n", "expected": "1" },
-      { "input": "6\n2 2 3 3 4 5\n", "expected": "4" },
-      { "input": "1\n7\n", "expected": "1" }
+      {
+        "input": "5\n1 3 2 4 5\n",
+        "expected": "4"
+      },
+      {
+        "input": "4\n5 4 3 2\n",
+        "expected": "1"
+      },
+      {
+        "input": "6\n2 2 3 3 4 5\n",
+        "expected": "4"
+      },
+      {
+        "input": "1\n7\n",
+        "expected": "1"
+      }
     ],
     "hint": "设 dp[i] 为以第 i 个数结尾的最长递增子序列长度，dp[i] = max(dp[j]) + 1，其中 j < i 且 a[j] < a[i]。",
     "approach": "O(n²) 动态规划即可通过；进阶可学习贪心 + 二分的 O(n log n) 做法。",
@@ -601,19 +724,35 @@
   {
     "id": "connected_components",
     "title": "变化斑块连通域计数",
-    "level": "算法进阶",
+    "level": "树与图搜索",
     "difficulty": "进阶",
-    "tags": ["BFS/DFS", "连通域", "遥感"],
+    "tags": [
+      "BFS/DFS",
+      "连通域",
+      "遥感"
+    ],
     "statement": "变化检测得到 rows × cols 的二值掩膜（1 表示变化像元）。只把上下左右四方向相邻的变化像元视为同一斑块，统计变化斑块（连通域）的个数。",
     "input_format": "第一行 rows cols；接下来 rows 行，每行 cols 个整数（0 或 1），空格分隔。",
     "output_format": "一个整数：连通域个数。",
     "sample_input": "3 4\n0 1 0 1\n0 0 0 1\n1 0 0 0",
     "sample_output": "3",
     "test_cases": [
-      { "input": "3 4\n0 1 0 1\n0 0 0 1\n1 0 0 0\n", "expected": "3" },
-      { "input": "1 5\n1 1 0 0 1\n", "expected": "2" },
-      { "input": "2 2\n0 0\n0 0\n", "expected": "0" },
-      { "input": "3 3\n1 0 1\n0 1 0\n1 0 1\n", "expected": "5" }
+      {
+        "input": "3 4\n0 1 0 1\n0 0 0 1\n1 0 0 0\n",
+        "expected": "3"
+      },
+      {
+        "input": "1 5\n1 1 0 0 1\n",
+        "expected": "2"
+      },
+      {
+        "input": "2 2\n0 0\n0 0\n",
+        "expected": "0"
+      },
+      {
+        "input": "3 3\n1 0 1\n0 1 0\n1 0 1\n",
+        "expected": "5"
+      }
     ],
     "hint": "遍历整个矩阵，每遇到一个未访问的 1 就用 BFS/DFS 把整块连通域标记掉，计数加一。",
     "approach": "洪水填充（flood fill），每个像元最多访问一次，O(rows × cols)；注意只有四方向相邻才算同一斑块。",
@@ -621,6 +760,707 @@
       "python": "rows, cols = map(int, input().split())\ngrid = [list(map(int, input().split())) for _ in range(rows)]\nvisited = [[False] * cols for _ in range(rows)]\n# 用 BFS/DFS 统计连通域个数\n",
       "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int rows = sc.nextInt(), cols = sc.nextInt();\n        int[][] grid = new int[rows][cols];\n        boolean[][] vis = new boolean[rows][cols];\n        for (int r = 0; r < rows; r++)\n            for (int c = 0; c < cols; c++) grid[r][c] = sc.nextInt();\n        // 用 BFS/DFS 统计连通域个数\n    }\n}\n",
       "cpp": "#include <iostream>\n#include <vector>\nint main() {\n    int rows, cols; std::cin >> rows >> cols;\n    std::vector<std::vector<int>> grid(rows, std::vector<int>(cols));\n    std::vector<std::vector<bool>> vis(rows, std::vector<bool>(cols, false));\n    for (int r = 0; r < rows; r++)\n        for (int c = 0; c < cols; c++) std::cin >> grid[r][c];\n    // 用 BFS/DFS 统计连通域个数\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "linkedlist_dedup",
+    "title": "有序链表去重",
+    "level": "链表与堆",
+    "difficulty": "简单",
+    "tags": [
+      "链表",
+      "双指针"
+    ],
+    "statement": "给定一个升序排列的单链表（以数组形式给出），删除所有重复的节点，使每个值只出现一次，输出去重后的链表。",
+    "input_format": "第一行整数 n（0 ≤ n ≤ 1000）；第二行 n 个升序整数。",
+    "output_format": "一行整数，去重后的链表，空格分隔；若为空链表输出空行。",
+    "sample_input": "6\n1 1 2 3 3 3",
+    "sample_output": "1 2 3",
+    "test_cases": [
+      {
+        "input": "6\n1 1 2 3 3 3\n",
+        "expected": "1 2 3"
+      },
+      {
+        "input": "4\n5 5 5 5\n",
+        "expected": "5"
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "expected": "1 2 3"
+      },
+      {
+        "input": "0\n\n",
+        "expected": ""
+      }
+    ],
+    "hint": "相邻比较即可：当前值与上一个保留的值相同时跳过，不同则保留。",
+    "approach": "单趟扫描 O(n)，因为链表有序，重复元素必然相邻。",
+    "starter": {
+      "python": "n = int(input())\nvals = list(map(int, input().split()))\n# 保留与前一个不同的值\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int prev = Integer.MIN_VALUE;\n        boolean first = true;\n        for (int i = 0; i < n; i++) { int v = sc.nextInt(); /* 与 prev 比较，首次输出前注意空格 */ }\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <climits>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    int prev = INT_MIN; bool first = true;\n    for (int i = 0; i < n; i++) { int v; cin >> v; /* 与 prev 比较，不同则保留 */ }\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "min_stack",
+    "title": "最小栈",
+    "level": "栈与队列",
+    "difficulty": "中等",
+    "tags": [
+      "栈",
+      "设计"
+    ],
+    "statement": "实现一个支持获取最小值的栈。处理 q 个操作：push x（入栈）、pop（出栈）、min（输出当前栈中最小值）。对空栈执行 pop/min 时输出 error。",
+    "input_format": "第一行整数 q；接下来 q 行，每行为 push x / pop / min 之一。",
+    "output_format": "每个 min 操作输出一行（最小值或 error）；空栈 pop 不输出。",
+    "sample_input": "7\npush 3\npush 1\npush 2\nmin\npop\nmin\npop",
+    "sample_output": "1\n1",
+    "test_cases": [
+      {
+        "input": "7\npush 3\npush 1\npush 2\nmin\npop\nmin\npop\n",
+        "expected": "1\n1"
+      },
+      {
+        "input": "3\npush 5\nmin\nmin\n",
+        "expected": "5\n5"
+      },
+      {
+        "input": "2\nmin\npop\n",
+        "expected": "error"
+      },
+      {
+        "input": "6\npush 2\npush 1\npop\nmin\npop\nmin\n",
+        "expected": "2\nerror"
+      }
+    ],
+    "hint": "用两个栈：一个存数据，另一个栈顶始终保存当前最小值；入栈时若新值 ≤ 辅助栈顶则同步入辅助栈。",
+    "approach": "辅助栈同步维护最小值，push/pop/min 均为 O(1)；出栈时若等于辅助栈顶则辅助栈也出栈。",
+    "starter": {
+      "python": "q = int(input())\nstack, mins = [], []\nfor _ in range(q):\n    op = input().split()\n    # push / pop / min 三种操作\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int q = sc.nextInt();\n        Deque<Integer> stack = new ArrayDeque<>(), mins = new ArrayDeque<>();\n        // push / pop / min 三种操作\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\nusing namespace std;\nint main() {\n    int q; cin >> q;\n    vector<int> st, mins;\n    // push / pop / min 三种操作\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "queue_two_stacks",
+    "title": "队列操作模拟",
+    "level": "栈与队列",
+    "difficulty": "简单",
+    "tags": [
+      "队列",
+      "模拟"
+    ],
+    "statement": "处理 q 个队列操作：push x（入队）、pop（出队并输出队首值）。对空队列执行 pop 时输出 empty。",
+    "input_format": "第一行整数 q；接下来 q 行，每行为 push x 或 pop。",
+    "output_format": "每个 pop 操作输出一行：队首值或 empty。",
+    "sample_input": "5\npush 1\npush 2\npop\npush 3\npop",
+    "sample_output": "1\n2",
+    "test_cases": [
+      {
+        "input": "5\npush 1\npush 2\npop\npush 3\npop\n",
+        "expected": "1\n2"
+      },
+      {
+        "input": "1\npop\n",
+        "expected": "empty"
+      },
+      {
+        "input": "4\npush 7\npop\npop\npush 8\n",
+        "expected": "7\nempty"
+      }
+    ],
+    "hint": "先进先出：push 存入队尾，pop 取出队首；判断队列是否为空再弹出。",
+    "approach": "直接用数组/双端队列模拟 FIFO；进阶思考如何用两个栈实现同样的功能。",
+    "starter": {
+      "python": "q = int(input())\nqueue = []\nfor _ in range(q):\n    op = input().split()\n    # push / pop\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int q = sc.nextInt();\n        Queue<Integer> queue = new ArrayDeque<>();\n        // push / pop\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\nusing namespace std;\nint main() {\n    int q; cin >> q;\n    vector<int> queue;\n    // push / pop（注意队首弹出）\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "tree_depth",
+    "title": "父子数组求树高",
+    "level": "树与图搜索",
+    "difficulty": "中等",
+    "tags": [
+      "树",
+      "DFS"
+    ],
+    "statement": "给出一棵有 n 个节点的树的父节点表示：第 i 个整数为节点 i 的父节点编号（节点从 1 开始编号，-1 表示根）。求树的最大深度（根节点深度为 1）。",
+    "input_format": "第一行整数 n；第二行 n 个整数，第 i 个为节点 i 的父节点编号（可为 -1）。",
+    "output_format": "一个整数：树的最大深度。",
+    "sample_input": "6\n-1 1 1 2 2 3",
+    "sample_output": "3",
+    "test_cases": [
+      {
+        "input": "6\n-1 1 1 2 2 3\n",
+        "expected": "3"
+      },
+      {
+        "input": "1\n-1\n",
+        "expected": "1"
+      },
+      {
+        "input": "5\n-1 1 2 3 4\n",
+        "expected": "5"
+      },
+      {
+        "input": "4\n2 3 -1 3\n",
+        "expected": "3"
+      }
+    ],
+    "hint": "对每个节点沿父指针一路走到根并计数，取最大值；可记忆化避免重复计算。",
+    "approach": "逐节点向上回溯求深度 O(n·h)；记忆化后为 O(n)。",
+    "starter": {
+      "python": "n = int(input())\nparent = list(map(int, input().split()))\n# parent[i] 是节点 i+1 的父亲；沿父指针求每个节点的深度\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] parent = new int[n];\n        for (int i = 0; i < n; i++) parent[i] = sc.nextInt();\n        // 沿父指针求深度\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    vector<int> parent(n);\n    for (int i = 0; i < n; i++) cin >> parent[i];\n    // 沿父指针求深度\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "heap_topk",
+    "title": "Top-K 最大值",
+    "level": "链表与堆",
+    "difficulty": "中等",
+    "tags": [
+      "堆",
+      "Top-K"
+    ],
+    "statement": "给定 n 个整数和 k，输出其中最大的 k 个数，按升序排列。保证 1 ≤ k ≤ n ≤ 10000。",
+    "input_format": "第一行两个整数 n k；第二行 n 个整数。",
+    "output_format": "一行 k 个整数，升序，空格分隔。",
+    "sample_input": "5 2\n3 1 5 2 4",
+    "sample_output": "4 5",
+    "test_cases": [
+      {
+        "input": "5 2\n3 1 5 2 4\n",
+        "expected": "4 5"
+      },
+      {
+        "input": "3 3\n9 1 9\n",
+        "expected": "1 9 9"
+      },
+      {
+        "input": "6 1\n7 2 9 3 5 1\n",
+        "expected": "9"
+      }
+    ],
+    "hint": "排序后取末尾 k 个最直观；进阶用大小为 k 的小顶堆维护，复杂度 O(n log k)。",
+    "approach": "面试标准解法是维护容量为 k 的小顶堆：新值大于堆顶时替换堆顶；最后堆内元素排序输出。",
+    "starter": {
+      "python": "n, k = map(int, input().split())\nvals = list(map(int, input().split()))\n# 取最大 k 个并升序输出\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), k = sc.nextInt();\n        int[] vals = new int[n];\n        for (int i = 0; i < n; i++) vals[i] = sc.nextInt();\n        // 取最大 k 个并升序输出\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\nusing namespace std;\nint main() {\n    int n, k; cin >> n >> k;\n    vector<int> vals(n);\n    for (int i = 0; i < n; i++) cin >> vals[i];\n    // 取最大 k 个并升序输出\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "matrix_spiral",
+    "title": "矩阵螺旋遍历",
+    "level": "哈希与矩阵",
+    "difficulty": "中等",
+    "tags": [
+      "二维数组",
+      "模拟"
+    ],
+    "statement": "按顺时针螺旋顺序遍历 rows × cols 的整数矩阵，输出遍历序列。",
+    "input_format": "第一行 rows cols；接下来 rows 行，每行 cols 个整数。",
+    "output_format": "一行整数，螺旋顺序，空格分隔。",
+    "sample_input": "3 3\n1 2 3\n4 5 6\n7 8 9",
+    "sample_output": "1 2 3 6 9 8 7 4 5",
+    "test_cases": [
+      {
+        "input": "3 3\n1 2 3\n4 5 6\n7 8 9\n",
+        "expected": "1 2 3 6 9 8 7 4 5"
+      },
+      {
+        "input": "1 4\n1 2 3 4\n",
+        "expected": "1 2 3 4"
+      },
+      {
+        "input": "3 1\n1\n2\n3\n",
+        "expected": "1 2 3"
+      },
+      {
+        "input": "2 3\n1 2 3\n4 5 6\n",
+        "expected": "1 2 3 6 5 4"
+      }
+    ],
+    "hint": "维护上/下/左/右四个边界，按 右→下→左→上 依次收缩边界，直到遍历完所有元素。",
+    "approach": "四边界收缩法，O(rows × cols)；注意单行/单列时的边界重复判断。",
+    "starter": {
+      "python": "rows, cols = map(int, input().split())\ngrid = [list(map(int, input().split())) for _ in range(rows)]\n# 四边界螺旋遍历\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int rows = sc.nextInt(), cols = sc.nextInt();\n        int[][] grid = new int[rows][cols];\n        for (int r = 0; r < rows; r++)\n            for (int c = 0; c < cols; c++) grid[r][c] = sc.nextInt();\n        // 四边界螺旋遍历\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\nusing namespace std;\nint main() {\n    int rows, cols; cin >> rows >> cols;\n    vector<vector<int>> grid(rows, vector<int>(cols));\n    for (int r = 0; r < rows; r++)\n        for (int c = 0; c < cols; c++) cin >> grid[r][c];\n    // 四边界螺旋遍历\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "binary_search_first",
+    "title": "二分查找首次出现",
+    "level": "二分与排序",
+    "difficulty": "中等",
+    "tags": [
+      "二分查找"
+    ],
+    "statement": "在升序数组中查找目标值 x **首次出现**的下标（0 开始）。不存在输出 -1。",
+    "input_format": "第一行两个整数 n x；第二行 n 个升序整数。",
+    "output_format": "一个整数：首次出现的下标或 -1。",
+    "sample_input": "6 3\n1 2 3 3 3 7",
+    "sample_output": "2",
+    "test_cases": [
+      {
+        "input": "6 3\n1 2 3 3 3 7\n",
+        "expected": "2"
+      },
+      {
+        "input": "5 5\n1 2 3 4 6\n",
+        "expected": "-1"
+      },
+      {
+        "input": "1 1\n1\n",
+        "expected": "0"
+      },
+      {
+        "input": "4 1\n1 1 1 1\n",
+        "expected": "0"
+      }
+    ],
+    "hint": "标准左边界二分：找到相等的元素后不要返回，继续向左收缩区间（right = mid - 1）。",
+    "approach": "lower_bound 式二分 O(log n)，返回第一个 ≥ x 的位置后校验是否等于 x。",
+    "starter": {
+      "python": "n, x = map(int, input().split())\nvals = list(map(int, input().split()))\n# 左边界二分查找 x 首次出现位置\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), x = sc.nextInt();\n        int[] vals = new int[n];\n        for (int i = 0; i < n; i++) vals[i] = sc.nextInt();\n        // 左边界二分\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\nusing namespace std;\nint main() {\n    int n, x; cin >> n >> x;\n    vector<int> vals(n);\n    for (int i = 0; i < n; i++) cin >> vals[i];\n    // 左边界二分\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "count_inversions",
+    "title": "逆序对计数",
+    "level": "二分与排序",
+    "difficulty": "进阶",
+    "tags": [
+      "归并排序",
+      "分治"
+    ],
+    "statement": "给定 n 个整数，统计其中的逆序对个数（即满足 i < j 且 a[i] > a[j] 的对数）。",
+    "input_format": "第一行整数 n（n ≤ 5000）；第二行 n 个整数。",
+    "output_format": "一个整数：逆序对个数。",
+    "sample_input": "5\n3 1 4 5 2",
+    "sample_output": "4",
+    "test_cases": [
+      {
+        "input": "5\n3 1 4 5 2\n",
+        "expected": "4"
+      },
+      {
+        "input": "4\n4 3 2 1\n",
+        "expected": "6"
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "expected": "0"
+      },
+      {
+        "input": "1\n7\n",
+        "expected": "0"
+      }
+    ],
+    "hint": "冒泡双重循环 O(n²) 在 n ≤ 5000 时可以通过；进阶用归并排序在合并时统计跨越左右半区的逆序对，O(n log n)。",
+    "approach": "归并排序分治：合并两个有序子数组时，右半区元素先出队则它比左半区剩余元素都小，累加剩余个数。",
+    "starter": {
+      "python": "n = int(input())\nvals = list(map(int, input().split()))\n# 统计逆序对：先写 O(n^2) 验证，再尝试归并分治\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] vals = new int[n];\n        for (int i = 0; i < n; i++) vals[i] = sc.nextInt();\n        // 统计逆序对\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    vector<int> vals(n);\n    for (int i = 0; i < n; i++) cin >> vals[i];\n    // 统计逆序对\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "coin_change",
+    "title": "零钱兑换最少硬币",
+    "level": "动态规划",
+    "difficulty": "中等",
+    "tags": [
+      "动态规划",
+      "完全背包"
+    ],
+    "statement": "给定 n 种硬币面额与目标金额 amount，每种面额数量不限，求凑出 amount 所需的最少硬币数。凑不出输出 -1。",
+    "input_format": "第一行两个整数 n amount；第二行 n 个面额（可能有重复，可视为一种）。",
+    "output_format": "一个整数：最少硬币数或 -1。",
+    "sample_input": "3 11\n1 5 7",
+    "sample_output": "3",
+    "test_cases": [
+      {
+        "input": "3 11\n1 5 7\n",
+        "expected": "3"
+      },
+      {
+        "input": "2 7\n2 4\n",
+        "expected": "-1"
+      },
+      {
+        "input": "1 6\n3\n",
+        "expected": "2"
+      },
+      {
+        "input": "2 0\n1 2\n",
+        "expected": "0"
+      }
+    ],
+    "hint": "设 dp[a] 为凑出金额 a 的最少硬币数，dp[a] = min(dp[a - coin]) + 1，dp[0] = 0；凑不出记为无穷大。",
+    "approach": "完全背包式 DP，O(amount × n)；注意用大数表示不可达状态，最终仍为无穷则输出 -1。",
+    "starter": {
+      "python": "n, amount = map(int, input().split())\ncoins = list(map(int, input().split()))\n# dp[a] = 凑出金额 a 的最少硬币数\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), amount = sc.nextInt();\n        int[] coins = new int[n];\n        for (int i = 0; i < n; i++) coins[i] = sc.nextInt();\n        // 完全背包 DP\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\nusing namespace std;\nint main() {\n    int n, amount; cin >> n >> amount;\n    vector<int> coins(n);\n    for (int i = 0; i < n; i++) cin >> coins[i];\n    // 完全背包 DP\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "max_subarray",
+    "title": "最大子段和",
+    "level": "动态规划",
+    "difficulty": "中等",
+    "tags": [
+      "动态规划",
+      "Kadane"
+    ],
+    "statement": "给定 n 个整数（可能为负），求连续子数组的最大和（子数组不能为空）。",
+    "input_format": "第一行整数 n；第二行 n 个整数。",
+    "output_format": "一个整数：最大子段和。",
+    "sample_input": "6\n-2 1 -3 4 -1 2",
+    "sample_output": "5",
+    "test_cases": [
+      {
+        "input": "6\n-2 1 -3 4 -1 2\n",
+        "expected": "5"
+      },
+      {
+        "input": "4\n-5 -1 -3 -2\n",
+        "expected": "-1"
+      },
+      {
+        "input": "3\n5 5 5\n",
+        "expected": "15"
+      },
+      {
+        "input": "1\n-7\n",
+        "expected": "-7"
+      }
+    ],
+    "hint": "Kadane：cur = max(前缀累计, 0) + 当前值，答案取所有 cur 的最大值；注意全负数组答案是最大单元素。",
+    "approach": "Kadane 算法 O(n)：以「以 i 结尾的最大子段和」为状态，正贡献才延续，否则重新开始。",
+    "starter": {
+      "python": "n = int(input())\nvals = list(map(int, input().split()))\n# Kadane 算法求最大子段和\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] vals = new int[n];\n        for (int i = 0; i < n; i++) vals[i] = sc.nextInt();\n        // Kadane 算法\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    vector<int> vals(n);\n    for (int i = 0; i < n; i++) cin >> vals[i];\n    // Kadane 算法\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "sliding_window_max",
+    "title": "滑动窗口最大值",
+    "level": "双指针与窗口",
+    "difficulty": "进阶",
+    "tags": [
+      "单调队列",
+      "双端队列"
+    ],
+    "statement": "给定 n 个整数和窗口大小 k，窗口从左到右滑动，输出每个位置的窗口最大值。保证 1 ≤ k ≤ n。",
+    "input_format": "第一行两个整数 n k；第二行 n 个整数。",
+    "output_format": "一行 n-k+1 个整数，空格分隔。",
+    "sample_input": "6 3\n1 3 -1 -3 5 3",
+    "sample_output": "3 3 5 5",
+    "test_cases": [
+      {
+        "input": "6 3\n1 3 -1 -3 5 3\n",
+        "expected": "3 3 5 5"
+      },
+      {
+        "input": "4 4\n2 4 1 3\n",
+        "expected": "4"
+      },
+      {
+        "input": "3 1\n5 1 9\n",
+        "expected": "5 1 9"
+      }
+    ],
+    "hint": "暴力对每个窗口取 max 是 O(nk)（n 较小可通过）；进阶用单调递减双端队列，队头永远是当前窗口最大值下标。",
+    "approach": "单调队列 O(n)：入队前弹出队尾所有更小的元素；队头越出窗口则从队首弹出。",
+    "starter": {
+      "python": "n, k = map(int, input().split())\nvals = list(map(int, input().split()))\n# 单调队列求每个窗口最大值\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), k = sc.nextInt();\n        int[] vals = new int[n];\n        for (int i = 0; i < n; i++) vals[i] = sc.nextInt();\n        // 单调队列\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\nusing namespace std;\nint main() {\n    int n, k; cin >> n >> k;\n    vector<int> vals(n);\n    for (int i = 0; i < n; i++) cin >> vals[i];\n    // 单调队列\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "interval_merge",
+    "title": "区间合并",
+    "level": "二分与排序",
+    "difficulty": "中等",
+    "tags": [
+      "排序",
+      "贪心"
+    ],
+    "statement": "给定 n 个闭区间，把所有有重叠或相邻接触的区间合并，输出合并后的区间个数。",
+    "input_format": "第一行整数 n；接下来 n 行，每行两个整数 l r（l ≤ r）。",
+    "output_format": "一个整数：合并后的区间个数。",
+    "sample_input": "4\n1 3\n2 6\n8 10\n10 12",
+    "sample_output": "2",
+    "test_cases": [
+      {
+        "input": "4\n1 3\n2 6\n8 10\n10 12\n",
+        "expected": "2"
+      },
+      {
+        "input": "3\n1 2\n3 4\n5 6\n",
+        "expected": "3"
+      },
+      {
+        "input": "2\n1 10\n2 3\n",
+        "expected": "1"
+      },
+      {
+        "input": "1\n5 5\n",
+        "expected": "1"
+      }
+    ],
+    "hint": "先按左端点排序，再依次扫描：当前区间起点 ≤ 上一区间终点则合并（终点取较大值），否则新区间。",
+    "approach": "排序 + 扫描合并，O(n log n)；注意 [1,3] 与 [3,5] 相邻接触也算重叠。",
+    "starter": {
+      "python": "n = int(input())\nintervals = [tuple(map(int, input().split())) for _ in range(n)]\n# 按左端点排序后扫描合并\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[][] intervals = new int[n][2];\n        for (int i = 0; i < n; i++) { intervals[i][0] = sc.nextInt(); intervals[i][1] = sc.nextInt(); }\n        // 排序后扫描合并\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    vector<pair<int,int>> intervals(n);\n    for (int i = 0; i < n; i++) cin >> intervals[i].first >> intervals[i].second;\n    // 排序后扫描合并\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "pop_seq",
+    "title": "出栈序列判定",
+    "level": "栈与队列",
+    "difficulty": "中等",
+    "tags": [
+      "栈",
+      "模拟"
+    ],
+    "statement": "1~n 依次入栈（可在任意时刻出栈），判断给定的出栈序列是否合法。合法输出 yes，否则 no。",
+    "input_format": "第一行整数 n；第二行 n 个整数，是 1~n 的一个排列。",
+    "output_format": "yes 或 no。",
+    "sample_input": "4\n2 1 4 3",
+    "sample_output": "yes",
+    "test_cases": [
+      {
+        "input": "4\n2 1 4 3\n",
+        "expected": "yes"
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "expected": "yes"
+      },
+      {
+        "input": "3\n3 2 1\n",
+        "expected": "yes"
+      },
+      {
+        "input": "5\n5 1 2 3 4\n",
+        "expected": "no"
+      }
+    ],
+    "hint": "用栈模拟：依次把 1,2,... 入栈，目标序列的每个数在入栈过程中一旦栈顶等于它就弹出；栈顶永远对不上则不合法。",
+    "approach": "栈模拟 O(n)：每个数最多入栈、出栈一次。",
+    "starter": {
+      "python": "n = int(input())\ntarget = list(map(int, input().split()))\n# 模拟入栈出栈判定合法性\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] target = new int[n];\n        for (int i = 0; i < n; i++) target[i] = sc.nextInt();\n        // 模拟判定\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    vector<int> target(n);\n    for (int i = 0; i < n; i++) cin >> target[i];\n    // 模拟判定\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "kth_largest",
+    "title": "第 K 大元素",
+    "level": "链表与堆",
+    "difficulty": "中等",
+    "tags": [
+      "堆",
+      "快速选择"
+    ],
+    "statement": "给定 n 个整数和 k，输出第 k 大的元素（重复值分别计数，如 [7,7,2] 中第 2 大是 7）。",
+    "input_format": "第一行两个整数 n k；第二行 n 个整数。",
+    "output_format": "一个整数：第 k 大的元素。",
+    "sample_input": "5 2\n3 1 5 2 4",
+    "sample_output": "4",
+    "test_cases": [
+      {
+        "input": "5 2\n3 1 5 2 4\n",
+        "expected": "4"
+      },
+      {
+        "input": "3 2\n7 7 2\n",
+        "expected": "7"
+      },
+      {
+        "input": "6 4\n9 8 7 6 5 4\n",
+        "expected": "6"
+      }
+    ],
+    "hint": "排序降序后取第 k-1 个最直观；进阶用容量为 k 的小顶堆或快速选择（quickselect）做 O(n)。",
+    "approach": "小顶堆维护前 k 大元素，堆顶即第 k 大；面试还可手写快速选择。",
+    "starter": {
+      "python": "n, k = map(int, input().split())\nvals = list(map(int, input().split()))\n# 求第 k 大元素\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), k = sc.nextInt();\n        int[] vals = new int[n];\n        for (int i = 0; i < n; i++) vals[i] = sc.nextInt();\n        // 求第 k 大元素\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main() {\n    int n, k; cin >> n >> k;\n    vector<int> vals(n);\n    for (int i = 0; i < n; i++) cin >> vals[i];\n    // 求第 k 大元素\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "grid_shortest_path",
+    "title": "网格最短路径",
+    "level": "树与图搜索",
+    "difficulty": "进阶",
+    "tags": [
+      "BFS",
+      "最短路"
+    ],
+    "statement": "给定 rows × cols 的 0/1 网格（1 可走，0 是障碍），从左上角 (0,0) 走到右下角 (rows-1, cols-1)，只能上下左右移动，输出最少移动步数。若起点或终点是障碍或不可达，输出 -1。",
+    "input_format": "第一行 rows cols；接下来 rows 行，每行 cols 个整数（0 或 1）。",
+    "output_format": "一个整数：最少移动步数或 -1。",
+    "sample_input": "3 3\n1 1 0\n1 1 0\n0 1 1",
+    "sample_output": "4",
+    "test_cases": [
+      {
+        "input": "3 3\n1 1 0\n1 1 0\n0 1 1\n",
+        "expected": "4"
+      },
+      {
+        "input": "1 1\n1\n",
+        "expected": "0"
+      },
+      {
+        "input": "2 2\n1 0\n0 1\n",
+        "expected": "-1"
+      },
+      {
+        "input": "2 3\n1 1 1\n1 0 1\n",
+        "expected": "3"
+      }
+    ],
+    "hint": "BFS 逐层扩展，第一次到达终点时的层数就是最少步数；注意起点即终点时步数为 0，以及起点/终点为障碍的特判。",
+    "approach": "BFS 最短路，O(rows × cols)；每个格子记录首次访问时的距离。",
+    "starter": {
+      "python": "rows, cols = map(int, input().split())\ngrid = [list(map(int, input().split())) for _ in range(rows)]\n# BFS 求左上到右下的最少步数\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int rows = sc.nextInt(), cols = sc.nextInt();\n        int[][] grid = new int[rows][cols];\n        for (int r = 0; r < rows; r++)\n            for (int c = 0; c < cols; c++) grid[r][c] = sc.nextInt();\n        // BFS 求最少步数\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main() {\n    int rows, cols; cin >> rows >> cols;\n    vector<vector<int>> grid(rows, vector<int>(cols));\n    for (int r = 0; r < rows; r++)\n        for (int c = 0; c < cols; c++) cin >> grid[r][c];\n    // BFS 求最少步数\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "search_rotated",
+    "title": "旋转数组查找",
+    "level": "二分与排序",
+    "difficulty": "进阶",
+    "tags": [
+      "二分查找"
+    ],
+    "statement": "一个原本升序、元素互不相同的数组在某个未知下标处旋转（如 [0,1,3,4,5,6] → [3,4,5,6,0,1]）。查找目标值 x，输出其下标（0 开始），不存在输出 -1。",
+    "input_format": "第一行两个整数 n x；第二行 n 个互不相同的整数（旋转后数组）。",
+    "output_format": "一个整数：目标下标或 -1。",
+    "sample_input": "7 0\n4 5 6 7 0 1 2",
+    "sample_output": "4",
+    "test_cases": [
+      {
+        "input": "7 0\n4 5 6 7 0 1 2\n",
+        "expected": "4"
+      },
+      {
+        "input": "7 3\n4 5 6 7 0 1 2\n",
+        "expected": "-1"
+      },
+      {
+        "input": "1 1\n1\n",
+        "expected": "0"
+      },
+      {
+        "input": "6 1\n3 4 5 6 0 1\n",
+        "expected": "5"
+      }
+    ],
+    "hint": "二分时判断哪一半是有序的：若左半有序且目标在左半范围内则去左半，否则去右半；每轮都淘汰一半。",
+    "approach": "旋转数组二分 O(log n)：先判断 mid 把数组分成的两半哪一半有序，再判断目标是否落在有序的那一半。",
+    "starter": {
+      "python": "n, x = map(int, input().split())\nvals = list(map(int, input().split()))\n# 旋转数组二分查找\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), x = sc.nextInt();\n        int[] vals = new int[n];\n        for (int i = 0; i < n; i++) vals[i] = sc.nextInt();\n        // 旋转数组二分\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main() {\n    int n, x; cin >> n >> x;\n    vector<int> vals(n);\n    for (int i = 0; i < n; i++) cin >> vals[i];\n    // 旋转数组二分\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "house_robber",
+    "title": "不相邻取数最大和",
+    "level": "动态规划",
+    "difficulty": "中等",
+    "tags": [
+      "动态规划"
+    ],
+    "statement": "给定一排 n 个非负整数（每家的财富），不能取相邻两个，求能取到的最大总和。",
+    "input_format": "第一行整数 n；第二行 n 个非负整数。",
+    "output_format": "一个整数：最大总和。",
+    "sample_input": "5\n2 7 9 3 1",
+    "sample_output": "12",
+    "test_cases": [
+      {
+        "input": "5\n2 7 9 3 1\n",
+        "expected": "12"
+      },
+      {
+        "input": "4\n1 2 3 1\n",
+        "expected": "4"
+      },
+      {
+        "input": "1\n5\n",
+        "expected": "5"
+      },
+      {
+        "input": "2\n3 8\n",
+        "expected": "8"
+      }
+    ],
+    "hint": "dp[i] = max(dp[i-1], dp[i-2] + a[i])：要么不取第 i 个（维持 dp[i-1]），要么取它（加上 dp[i-2]）。",
+    "approach": "线性 DP O(n)，可用两个变量滚动优化空间。",
+    "starter": {
+      "python": "n = int(input())\nvals = list(map(int, input().split()))\n# dp[i] = max(dp[i-1], dp[i-2] + vals[i])\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] vals = new int[n];\n        for (int i = 0; i < n; i++) vals[i] = sc.nextInt();\n        // 线性 DP\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    vector<int> vals(n);\n    for (int i = 0; i < n; i++) cin >> vals[i];\n    // 线性 DP\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "three_sum",
+    "title": "三数之和判定",
+    "level": "双指针与窗口",
+    "difficulty": "中等",
+    "tags": [
+      "双指针",
+      "排序"
+    ],
+    "statement": "给定 n 个整数与目标值 target，判断是否存在三个不同下标的数之和恰好等于 target。存在输出 yes，否则 no。",
+    "input_format": "第一行两个整数 n target；第二行 n 个整数。",
+    "output_format": "yes 或 no。",
+    "sample_input": "5 10\n1 2 3 4 5",
+    "sample_output": "yes",
+    "test_cases": [
+      {
+        "input": "5 10\n1 2 3 4 5\n",
+        "expected": "yes"
+      },
+      {
+        "input": "4 100\n1 2 3 4\n",
+        "expected": "no"
+      },
+      {
+        "input": "3 6\n2 2 2\n",
+        "expected": "yes"
+      },
+      {
+        "input": "2 5\n2 3\n",
+        "expected": "no"
+      }
+    ],
+    "hint": "先排序，固定一个数后用左右双指针在剩余区间找两数之和；指针移动按和与目标的大小关系决定。",
+    "approach": "排序 + 双指针 O(n²)；也可暴力三重循环 O(n³)（n 较小时可通过）。",
+    "starter": {
+      "python": "n, target = map(int, input().split())\nvals = list(map(int, input().split()))\n# 排序 + 双指针判断是否存在三数之和等于 target\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), target = sc.nextInt();\n        int[] vals = new int[n];\n        for (int i = 0; i < n; i++) vals[i] = sc.nextInt();\n        // 排序 + 双指针\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main() {\n    int n, target; cin >> n >> target;\n    vector<int> vals(n);\n    for (int i = 0; i < n; i++) cin >> vals[i];\n    // 排序 + 双指针\n    return 0;\n}\n"
     }
   }
 ]
