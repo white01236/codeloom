@@ -16,7 +16,60 @@
 3. **第 K 大** = 最大 K 个里最小的 = 小顶堆堆顶(重复值分别计数)。
 4. **quickselect**:快排分区后只递归一侧,平均 O(n)。
 
-## 二、Python 示例
+## 二、堆的原理与 API 速查
+
+### 堆是什么(表述)
+
+堆 = **用数组存的全二叉树**(complete binary tree),只保证"父 ≤ 子"(小顶)或"父 ≥ 子"(大顶),**兄弟之间无序**。所以它只能 O(1) 拿最值,不能像 BST 那样高效查任意值。
+
+**数组表示的父子下标**(从 0 开始,Python/C++ 通用):
+
+```
+        0
+      /   \
+     1     2        parent(i) = (i - 1) // 2
+    / \   / \       left(i)   = 2*i + 1
+   3   4 5   6      right(i)  = 2*i + 2
+```
+
+- **上滤 sift_up**:新元素放尾部,和父比、小(小顶堆)就换——插入用。
+- **下滤 sift_down**:堆顶取出后把尾元素放到顶,和较小的孩子比、换下去——删除/建堆用。
+- **建堆 O(n)**:从最后一个非叶节点 `n//2 - 1` 倒序逐个 sift_down;逐个插入是 O(n log n)——口试必问的区别。
+
+### Python heapq 全家桶(注意:只有**小顶堆**)
+
+| 函数 | 讲解 |
+|------|------|
+| `heapify(lst)` | 原地建堆 O(n),先有数组再建堆用它 |
+| `heappush(h, x)` | 插入 O(log n) |
+| `heappop(h)` | 弹出**最小** O(log n);要最大值就存 `-x`,弹出再取负 |
+| `heapreplace(h, x)` | **先弹最小再插 x**(等价 pop+push 但更快)——TopK 维护大小为 k 的堆就靠它 |
+| `heappushpop(h, x)` | **先插 x 再弹最小**(和上面顺序相反,别混!) |
+| `nlargest(k, it)` / `nsmallest(k, it)` | 直接取前 k 大/小,内部就是堆,k 很小时比全排序快 |
+| `heapq.merge(*its)` | 合并多个有序流(归并 K 路链表题可用) |
+
+```python
+import heapq
+h = list_of_values
+heapq.heapify(h)                     # 建小顶堆 O(n)
+heapq.heappush(h, 3); heapq.heappop(h)
+big = []                             # "求第 k 大"技巧:存负数建小顶堆
+heapq.heappush(big, -v)              # 堆里最小的负数 = 原数里最大的
+```
+
+### C++ priority_queue(默认**大顶堆**)
+
+```cpp
+priority_queue<int> maxpq;                              // 大顶堆(默认 less)
+priority_queue<int, vector<int>, greater<int>> minpq;   // 小顶堆(三参模板,必背)
+minpq.push(x);  int t = minpq.top();  minpq.pop();      // 取值和弹出分两步
+// 自定义比较器(如按 pair 第二维):
+priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> pq;
+```
+
+**口诀**:Python heapq 默认小顶、C++ pq 默认大顶——方向相反,跨语言写题最容易翻车的地方。
+
+## 三、Python 示例
 
 ### heapq:Top-K 与第 K 大(平台题 heap_topk / kth_largest)
 ```python
@@ -64,7 +117,7 @@ for i in range(n // 2 - 1, -1, -1):   # 自底向上建堆 O(n)
 # a[0] 恒为最小;pop = 把 a[0] 与 a[n-1] 交换后 n-=1 再下沉
 ```
 
-## 三、C++ 示例
+## 四、C++ 示例
 
 ```cpp
 #include <iostream>
@@ -118,7 +171,7 @@ int main() {
 }
 ```
 
-## 四、高频追问速答
+## 五、高频追问速答
 
 1. **为什么最大 K 个用小顶堆?** 堆顶是前 K 大中"最弱"的门槛,新值超过门槛才配进来;容量恒为 K → O(n log k),k≪n 时远优于全排序。
 2. **建堆为什么是 O(n)?** 自底向上,大部分节点下沉高度小;求和 Σh·(n/2^h) 收敛于 O(n)。
