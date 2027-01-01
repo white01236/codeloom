@@ -1,10 +1,13 @@
-"""题库加载与题目视图（学习平台模式：测试用例输入与期望输出对学员可见）。"""
+"""题库加载与题目视图（学习平台模式：测试用例与参考题解对学员可见）。"""
 
 import json
 from pathlib import Path
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 PROBLEMS_FILE = DATA_DIR / "problems.json"
+SOLUTIONS_DIR = Path(__file__).resolve().parent.parent / "solutions" / "python"
+
+_SOLUTION_CACHE: dict[str, str] = {}
 
 
 def load_problems(path: Path = PROBLEMS_FILE) -> list[dict]:
@@ -12,9 +15,20 @@ def load_problems(path: Path = PROBLEMS_FILE) -> list[dict]:
         return json.load(f)
 
 
-def public_problem(problem: dict) -> dict:
-    """返回前端可见的题目信息（学习平台模式：测试用例输入与期望输出对学员可见）。"""
-    return problem
+def reference_solution(problem_id: str) -> str:
+    """读取题目的 Python 标准解法源码（带缓存，缺解法返回空串）。"""
+    if problem_id not in _SOLUTION_CACHE:
+        path = SOLUTIONS_DIR / f"{problem_id}.py"
+        _SOLUTION_CACHE[problem_id] = path.read_text(encoding="utf-8") if path.exists() else ""
+    return _SOLUTION_CACHE[problem_id]
+
+
+def public_problem(problem: dict, include_solution: bool = True) -> dict:
+    """返回前端可见的题目信息；include_solution 控制是否附带参考题解源码。"""
+    out = dict(problem)
+    if include_solution:
+        out["reference_solution"] = reference_solution(problem["id"])
+    return out
 
 
 def get_problem(problem_id: str, problems: list[dict] | None = None) -> dict | None:

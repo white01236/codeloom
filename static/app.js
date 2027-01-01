@@ -179,8 +179,11 @@
     $('cases-box').open = false;
     $('p-hint').textContent = p.hint;
     $('p-approach').textContent = p.approach;
+    $('p-solution').textContent = p.reference_solution || '（本题题解整理中）';
+    $('p-solution-steps').textContent = p.solution_steps || p.approach || '';
     $('hint-box').open = false;
     $('approach-box').open = false;
+    $('solution-box').open = false;
     $('result-summary').textContent = '尚未提交';
     $('result-summary').className = 'result-summary';
     $('result-body').innerHTML = '<div class="side-note">点击「提交判题」运行全部测试用例。</div>';

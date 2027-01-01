@@ -71,7 +71,7 @@ class Handler(BaseHTTPRequestHandler):
             items = problems.load_problems()
             self._send_json({
                 "levels": problems.levels(items),
-                "problems": [problems.public_problem(p) for p in items],
+                "problems": [problems.public_problem(p, include_solution=False) for p in items],
                 "solved": sorted(storage.solved_ids()),
                 "stats": storage.stats(),
             })

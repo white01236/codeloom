@@ -141,6 +141,16 @@ class JudgeTest(unittest.TestCase):
             res = judge.judge(p, "python", code)
             self.assertTrue(res["passed"], f"{p['id']} 未全部通过：{res}")
 
+    def test_all_problems_have_solution_notes(self):
+        """题解完整性：每题须有分步解题步骤，且公开视图附带标准解法源码。"""
+        for p in problems.load_problems():
+            self.assertIn("solution_steps", p, p["id"])
+            self.assertGreaterEqual(len(p["solution_steps"]), 30, p["id"])
+            pub = problems.public_problem(p)
+            self.assertTrue(pub["reference_solution"].strip(), p["id"])
+            lite = problems.public_problem(p, include_solution=False)
+            self.assertNotIn("reference_solution", lite)
+
     def test_classify_compile_error_python_syntax(self):
         info = judge.classify_compile_error(
             "python", '  File "solution.py", line 3\n    print(x\n          ^\nSyntaxError: unexpected EOF while parsing')
