@@ -30,7 +30,9 @@ class JudgeTest(unittest.TestCase):
         code = "print('0.00')\n"
         res = judge.judge(self.ndvi, "python", code)
         self.assertFalse(res["passed"])
-        self.assertEqual(res["passed_count"], 1)
+        # 部分通过：0.00 恰好命中 NIR=Red 的边界用例，但无法通过全部用例
+        self.assertGreater(res["passed_count"], 0)
+        self.assertLess(res["passed_count"], res["total"])
         self.assertEqual(res["cases"][0]["expected"], "0.60")
         self.assertEqual(res["cases"][0]["actual"], "0.00")
 

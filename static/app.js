@@ -152,6 +152,7 @@
     saveDraft();
     state.currentId = id;
     var p = currentProblem();
+    window.__currentProblem = p || null;
     if (!p) return;
     var savedLang = load('lang-' + id, 'python');
     state.language = getLangs(state.health)[savedLang] ? savedLang : 'python';
@@ -170,8 +171,9 @@
     var cases = p.test_cases || [];
     $('p-case-count').textContent = cases.length;
     $('p-cases').innerHTML = cases.map(function (tc, i) {
+      var tag = tc.label ? '<span class="case-tag">' + esc(tc.label) + '</span>' : '';
       return '<div class="case-item">' +
-        '<h5>用例 ' + (i + 1) + '</h5>' +
+        '<h5>用例 ' + (i + 1) + tag + '</h5>' +
         '<div class="case-io"><div class="case-label">输入</div><pre>' + esc(tc.input) + '</pre></div>' +
         '<div class="case-io"><div class="case-label">期望输出</div><pre>' + esc(tc.expected) + '</pre></div>' +
         '</div>';
@@ -226,8 +228,10 @@
       if (info.hint) html += '<div class="side-note hint">💡 ' + esc(info.hint) + '</div>';
     }
     (result.cases || []).forEach(function (c) {
+      var cur = (window.__currentProblem && window.__currentProblem.test_cases || [])[c.case - 1];
+      var tag = cur && cur.label ? '<span class="case-tag">' + esc(cur.label) + '</span>' : '';
       html += '<div class="case-row ' + (c.passed ? 'pass' : 'fail') + '">' +
-        '<div class="case-title"><span>用例 ' + c.case + '：' + (c.passed ? '通过' : '未通过') + '</span>' +
+        '<div class="case-title"><span>用例 ' + c.case + tag + '：' + (c.passed ? '通过' : '未通过') + '</span>' +
         '<span>' + c.elapsed_ms + ' ms' + (c.timed_out ? ' · 超时' : '') + '</span></div>';
       if (!c.passed) {
         html += '<div class="case-diff"><div><div>期望输出</div><pre>' + esc(c.expected) + '</pre></div>' +
