@@ -438,33 +438,45 @@
       "遥感"
     ],
     "float_tolerance": 0.005,
-    "statement": "给定某像元的红、绿、蓝三个波段反射率 R、G、B，计算三波段平均值并保留两位小数；本题允许 0.005 的浮点误差。",
+    "statement": "给定某像元的红、绿、蓝三个波段观测值 R、G、B——可以是 0~1 的地表反射率，也可以是定标放大后的 DN 值（如 Landsat/Sentinel 常见的 ×10000 存储，数值可到上万），计算三波段平均值并保留两位小数；本题允许 0.005 的浮点误差。",
     "input_format": "一行三个浮点数：R G B。",
     "output_format": "一个保留两位小数的浮点数。",
-    "sample_input": "0.3 0.6 0.9",
-    "sample_output": "0.60",
+    "sample_input": "1258 1462 1133",
+    "sample_output": "1284.33",
     "test_cases": [
+      {
+        "input": "1258 1462 1133\n",
+        "expected": "1284.33"
+      },
       {
         "input": "0.3 0.6 0.9\n",
         "expected": "0.60"
       },
       {
-        "input": "1 2 4\n",
-        "expected": "2.33"
+        "input": "0.0842 0.1076 0.0955\n",
+        "expected": "0.10"
       },
       {
-        "input": "0.1 0.2 0.4\n",
-        "expected": "0.23"
+        "input": "2 2 2.02\n",
+        "expected": "2.01"
+      },
+      {
+        "input": "9999 10000 10001\n",
+        "expected": "10000.00"
+      },
+      {
+        "input": "7.5 8.25 6.75\n",
+        "expected": "7.50"
       }
     ],
-    "hint": "读入三个浮点数求和除以 3，用格式化输出保留两位小数。",
-    "approach": "(R + G + B) / 3，格式化输出；浮点容差允许 0.6 与 0.60 等价写法。",
+    "hint": "读入三个浮点数求和除以 3，用格式化输出保留两位小数；注意 DN 值场景下均值可能是大数，格式化方式不变。",
+    "approach": "(R + G + B) / 3，格式化输出；浮点容差允许 0.6 与 0.60 等价写法，大数 DN 值同样适用。",
     "starter": {
       "python": "r, g, b = map(float, input().split())\n# 计算三波段均值并保留两位小数输出\n",
       "java": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        double r = sc.nextDouble(), g = sc.nextDouble(), b = sc.nextDouble();\n        // 计算三波段均值并保留两位小数输出\n    }\n}\n",
       "cpp": "#include <iostream>\n#include <iomanip>\nint main() {\n    double r, g, b;\n    std::cin >> r >> g >> b;\n    // 计算三波段均值并保留两位小数输出\n    return 0;\n}\n"
     },
-    "solution_steps": "① 一行读入 r、g、b 三个浮点数；② 均值 = (r + g + b) / 3（浮点除法）；③ f\"{:.2f}\" 格式化输出，判题带容差。时间复杂度 O(1)。"
+    "solution_steps": "① 一行读入 r、g、b 三个浮点数（反射率或 DN 值，读法相同）；② 均值 = (r + g + b) / 3（浮点除法，Python int 相加也没关系，除法自动转浮点）；③ f\"{:.2f}\" 格式化输出，判题带 0.005 容差，大数如 1284.33 与小数 0.10 用同一套格式化。时间复杂度 O(1)。"
   },
   {
     "id": "pixel_threshold",
