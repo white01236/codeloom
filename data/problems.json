@@ -1994,5 +1994,408 @@
       "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.next();\n        // 枚举 2n-1 个中心，向两侧扩展\n    }\n}\n",
       "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\nusing namespace std;\nint main() {\n    string s; cin >> s;\n    // 枚举 2n-1 个中心，向两侧扩展\n    return 0;\n}\n"
     }
+  },
+  {
+    "id": "lcs",
+    "title": "最长公共子序列",
+    "level": "动态规划",
+    "difficulty": "中等",
+    "tags": [
+      "动态规划",
+      "双串DP"
+    ],
+    "statement": "给定两个仅含小写字母的字符串 s1 与 s2（长度 ≤ 1000），求它们最长公共子序列的长度。子序列可以不连续，但必须保持相对顺序。",
+    "input_format": "两行，各一个字符串。",
+    "output_format": "一个整数：最长公共子序列长度。",
+    "sample_input": "abcde\nace",
+    "sample_output": "3",
+    "test_cases": [
+      {
+        "input": "abcde\nace\n",
+        "expected": "3"
+      },
+      {
+        "input": "abc\nabc\n",
+        "expected": "3"
+      },
+      {
+        "input": "abc\ndef\n",
+        "expected": "0"
+      },
+      {
+        "input": "bl\nybl\n",
+        "expected": "2"
+      },
+      {
+        "input": "aggtab\ngxtxayb\n",
+        "expected": "4"
+      },
+      {
+        "input": "a\naaaa\n",
+        "expected": "1"
+      }
+    ],
+    "hint": "dp[i][j] 表示 s1 前 i 个字符与 s2 前 j 个字符的 LCS：尾字符相等则 +1，否则取两边去掉一个尾字符的最大值。",
+    "approach": "二维 DP：dp[i][j] = dp[i-1][j-1]+1（s1[i-1]==s2[j-1]）否则 max(dp[i-1][j], dp[i][j-1])。",
+    "solution_steps": "① 定义 dp[i][j] 为 s1 前 i 个字符与 s2 前 j 个字符的 LCS 长度；② 若 s1[i-1] == s2[j-1]，公共尾字符可同时收入：dp[i][j] = dp[i-1][j-1] + 1；③ 否则 dp[i][j] = max(dp[i-1][j], dp[i][j-1])——丢掉 s1 或 s2 的尾字符取较优；④ 边界 dp[0][*] = dp[*][0] = 0；⑤ 双重循环填表，答案 dp[len1][len2]。时间 O(n·m)，空间可用滚动数组优化到 O(min(n,m))。",
+    "starter": {
+      "python": "dp = [[0]*(len2+1) for _ in range(len1+1)]\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // TODO\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\nusing namespace std;\nint main() {\n    // TODO\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "subset_sum",
+    "title": "分割等和子集",
+    "level": "动态规划",
+    "difficulty": "中等",
+    "tags": [
+      "动态规划",
+      "0-1背包"
+    ],
+    "statement": "给定 n 个正整数（n ≤ 200，每个数 ≤ 5000），判断能否把它们分成两个子集，使两个子集的元素之和相等。能输出 true，不能输出 false。",
+    "input_format": "第一行一个整数 n；第二行 n 个正整数，空格分隔。",
+    "output_format": "true 或 false。",
+    "sample_input": "4\n1 5 11 5",
+    "sample_output": "true",
+    "test_cases": [
+      {
+        "input": "4\n1 5 11 5\n",
+        "expected": "true"
+      },
+      {
+        "input": "4\n1 2 3 5\n",
+        "expected": "false"
+      },
+      {
+        "input": "1\n2\n",
+        "expected": "false"
+      },
+      {
+        "input": "2\n1 1\n",
+        "expected": "true"
+      },
+      {
+        "input": "4\n3 3 3 3\n",
+        "expected": "true"
+      },
+      {
+        "input": "3\n1 2 4\n",
+        "expected": "false"
+      }
+    ],
+    "hint": "总和为奇数直接 false；否则问题变成：能否从数组里选出若干个数凑出总和的一半——标准 0-1 背包可行性。",
+    "approach": "总和为奇数 → false；否则 dp[w] 表示能否凑出和 w，容量 target = 总和/2，每个数倒序更新。",
+    "solution_steps": "① 计算总和 total，奇数直接输出 false；② 目标 target = total // 2，问题转化为 0-1 背包可行性：能否选出子集和恰为 target；③ dp[0] = true，其余 false；④ 对每个数 v，容量 w 从 target 倒序到 v：dp[w] |= dp[w - v]（倒序保证每个数只用一次）；⑤ 输出 dp[target]。时间 O(n·target)，空间 O(target)。",
+    "starter": {
+      "python": "nums = list(map(int, input().split()))  # 0-1背包可行性，容量 target 倒序更新\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // TODO\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\nusing namespace std;\nint main() {\n    // TODO\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "anagram_check",
+    "title": "互为字母异位词判定",
+    "level": "哈希与矩阵",
+    "difficulty": "简单",
+    "tags": [
+      "哈希",
+      "计数"
+    ],
+    "statement": "给定两个仅含小写字母的字符串 s 与 t，判断 t 是否是 s 的字母异位词（字母种类与个数完全相同、顺序可不同）。长度不同直接不是。",
+    "input_format": "两行，各一个字符串（长度 ≤ 10^5）。",
+    "output_format": "true 或 false。",
+    "sample_input": "anagram\nnagaram",
+    "sample_output": "true",
+    "test_cases": [
+      {
+        "input": "anagram\nnagaram\n",
+        "expected": "true"
+      },
+      {
+        "input": "rat\ncar\n",
+        "expected": "false"
+      },
+      {
+        "input": "a\na\n",
+        "expected": "true"
+      },
+      {
+        "input": "ab\nba\n",
+        "expected": "true"
+      },
+      {
+        "input": "abc\nab\n",
+        "expected": "false"
+      },
+      {
+        "input": "aab\naba\n",
+        "expected": "true"
+      }
+    ],
+    "hint": "长度不等直接 false；否则 26 长度计数数组统计 s 加、t 减，全零即 true。",
+    "approach": "长度判等 + 26 桶计数，一次遍历 O(len)。",
+    "solution_steps": "① 两串长度不等直接 false；② 开 26 长度计数数组；③ 遍历 s：cnt[ch-'a'] += 1；遍历 t：cnt[ch-'a'] -= 1；④ 检查 26 个计数是否全为 0，全零 true。时间 O(n)，空间 O(26)。排序比较 sorted(s)==sorted(t) 也对但是 O(n log n)，口试要能说清两者取舍。",
+    "starter": {
+      "python": "s = input().strip(); t = input().strip()  # 26 长度计数数组\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // TODO\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\nusing namespace std;\nint main() {\n    // TODO\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "find_peak",
+    "title": "寻找峰值",
+    "level": "二分与排序",
+    "difficulty": "中等",
+    "tags": [
+      "二分",
+      "单峰序列"
+    ],
+    "statement": "给定一个长度为 n 的整数数组（n ≤ 10^5），保证序列先严格递增后严格递减（允许只有上升段或只有下降段）。峰值定义为严格大于相邻元素的元素，输出峰值的下标（0 开始）。n=1 时峰值为下标 0。",
+    "input_format": "第一行一个整数 n；第二行 n 个整数，空格分隔。",
+    "output_format": "一个整数：峰值下标。",
+    "sample_input": "4\n1 2 3 1",
+    "sample_output": "2",
+    "test_cases": [
+      {
+        "input": "4\n1 2 3 1\n",
+        "expected": "2"
+      },
+      {
+        "input": "3\n1 3 2\n",
+        "expected": "1"
+      },
+      {
+        "input": "5\n1 2 3 4 5\n",
+        "expected": "4"
+      },
+      {
+        "input": "3\n5 4 3\n",
+        "expected": "0"
+      },
+      {
+        "input": "1\n7\n",
+        "expected": "0"
+      },
+      {
+        "input": "2\n1 2\n",
+        "expected": "1"
+      },
+      {
+        "input": "2\n2 1\n",
+        "expected": "0"
+      }
+    ],
+    "hint": "单峰序列：比较 mid 与 mid+1，上升段说明峰在右侧，下降段说明峰在左侧或就是 mid。",
+    "approach": "二分：a[mid] < a[mid+1] 则 l = mid+1，否则 r = mid；循环结束 l 即峰。",
+    "solution_steps": "① 单峰序列的峰值下标具有单调性：mid 在上升段（a[mid] < a[mid+1]）时峰必在 mid 右侧，否则峰是 mid 或在左侧；② 模板 B（左闭右开 [l, r)，r 初始 n）；③ while l < r：mid = (l+r)//2，a[mid] < a[mid+1] 则 l = mid + 1，否则 r = mid；④ 结束时 l 即唯一峰值下标。时间 O(log n)——比 O(n) 线性扫描优，这正是面试考点。",
+    "starter": {
+      "python": "nums = list(map(int, input().split()))  # 二分：a[mid] < a[mid+1] 则 l = mid+1\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // TODO\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\nusing namespace std;\nint main() {\n    // TODO\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "friend_circles",
+    "title": "朋友圈数量",
+    "level": "树与图搜索",
+    "difficulty": "中等",
+    "tags": [
+      "图搜索",
+      "连通分量",
+      "DFS"
+    ],
+    "statement": "班上有 n 名同学（编号 0 到 n-1），给定 n×n 的 0/1 邻接矩阵 M，M[i][j]=1 表示 i 与 j 直接是朋友。朋友关系可以传递（朋友的朋友也算同圈），朋友圈定义为互相可达的极大集合。求朋友圈的数量。",
+    "input_format": "第一行一个整数 n（1 ≤ n ≤ 200）；接下来 n 行，每行 n 个 0/1，空格分隔。",
+    "output_format": "一个整数：朋友圈数量。",
+    "sample_input": "3\n1 1 0\n1 1 0\n0 0 1",
+    "sample_output": "2",
+    "test_cases": [
+      {
+        "input": "3\n1 1 0\n1 1 0\n0 0 1\n",
+        "expected": "2"
+      },
+      {
+        "input": "3\n1 0 0\n0 1 0\n0 0 1\n",
+        "expected": "3"
+      },
+      {
+        "input": "1\n1\n",
+        "expected": "1"
+      },
+      {
+        "input": "3\n1 1 1\n1 1 1\n1 1 1\n",
+        "expected": "1"
+      },
+      {
+        "input": "4\n1 1 0 0\n1 1 0 0\n0 0 1 1\n0 0 1 1\n",
+        "expected": "2"
+      }
+    ],
+    "hint": "对每个未访问的人发起一次 DFS/洪水填充，标记整个连通块，发起次数即朋友圈数。",
+    "approach": "visited 数组 + DFS 遍历每个连通分量，计数；等价做法是并查集合并后数根。",
+    "solution_steps": "① 建 visited 数组，计数器 ans = 0；② 对 i 从 0 到 n-1：若未访问，ans += 1 并从 i 出发 DFS——访问 j 时把所有 M[i][j]=1 且未访问的 j 递归标记；③ DFS 结束即遍历完一个连通块（一个朋友圈）；④ 全部扫完输出 ans。时间 O(n²)（邻接矩阵必须扫全表），空间 O(n)。并查集版本：对每条 M[i][j]=1 做 union，最后数不同根的个数。",
+    "starter": {
+      "python": "m = [list(map(int, input().split())) for _ in range(n)]  # DFS 标记连通块\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // TODO\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\nusing namespace std;\nint main() {\n    // TODO\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "my_pow",
+    "title": "快速幂取模",
+    "level": "面试高频",
+    "difficulty": "中等",
+    "tags": [
+      "位运算",
+      "数学",
+      "快速幂"
+    ],
+    "statement": "给定整数 b（1 ≤ b ≤ 10^9）和非负整数 e（0 ≤ e ≤ 10^9），计算 b^e mod (10^9+7)。直接乘会溢出，必须使用快速幂。",
+    "input_format": "一行两个整数 b 和 e，空格分隔。",
+    "output_format": "一个整数：b^e mod 1000000007。",
+    "sample_input": "2 10",
+    "sample_output": "1024",
+    "test_cases": [
+      {
+        "input": "2 10\n",
+        "expected": "1024"
+      },
+      {
+        "input": "3 0\n",
+        "expected": "1"
+      },
+      {
+        "input": "5 13\n",
+        "expected": "220703118"
+      },
+      {
+        "input": "2 1000000000\n",
+        "expected": "140625001"
+      },
+      {
+        "input": "999999999 999999999\n",
+        "expected": "266078474"
+      },
+      {
+        "input": "1 123456789\n",
+        "expected": "1"
+      }
+    ],
+    "hint": "e 按二进制拆分：e 的第 k 位为 1 就把当前的 b^(2^k) 乘进结果，底数每轮平方一次。",
+    "approach": "快速幂：结果 res=1，b 先对 p 取模；e 每次看最低位，为 1 则 res = res*b % p，然后 b = b*b % p、e >>= 1。",
+    "solution_steps": "① 原理：b^e = b^(e的二进制各位权重之和)，如 e=13(1101) → b^13 = b^8 · b^4 · b^1；② res = 1 % p，base = b % p；③ while e > 0：若 e & 1 则 res = res * base % p；base = base * base % p；e >>= 1；④ 循环 O(log e) 次，输出 res。时间 O(log e)，空间 O(1)。注意中间乘积两个 < p 的数相乘最大约 10^18，long long 恰好装下。",
+    "starter": {
+      "python": "b, e = map(int, input().split())  # res=1; while e: e&1 则 res*=b; b*=b; e>>=1 (均取模)\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // TODO\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\nusing namespace std;\nint main() {\n    // TODO\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "count_primes",
+    "title": "质数计数",
+    "level": "面试高频",
+    "difficulty": "中等",
+    "tags": [
+      "数学",
+      "筛法",
+      "埃氏筛"
+    ],
+    "statement": "给定整数 n（0 ≤ n ≤ 10^6），统计小于 n 的质数个数。",
+    "input_format": "一个整数 n。",
+    "output_format": "一个整数：小于 n 的质数个数。",
+    "sample_input": "10",
+    "sample_output": "4",
+    "test_cases": [
+      {
+        "input": "10\n",
+        "expected": "4"
+      },
+      {
+        "input": "0\n",
+        "expected": "0"
+      },
+      {
+        "input": "1\n",
+        "expected": "0"
+      },
+      {
+        "input": "2\n",
+        "expected": "0"
+      },
+      {
+        "input": "3\n",
+        "expected": "1"
+      },
+      {
+        "input": "100\n",
+        "expected": "25"
+      },
+      {
+        "input": "10000\n",
+        "expected": "1229"
+      },
+      {
+        "input": "1000000\n",
+        "expected": "78498"
+      }
+    ],
+    "hint": "埃氏筛：从 2 开始，每遇到一个未标记的质数，就把它的所有倍数标记为合数；计数未被标记的。",
+    "approach": "埃拉托斯特尼筛：is_prime 数组全 true，i 从 2 到 sqrt(n)，i 是质数则从 i*i 开始步进 i 标合数。",
+    "solution_steps": "① 开长 n 的 is_prime 数组，2 起全 true；② 对 i 从 2 到 n-1：若 is_prime[i]，计数 +1，并把 i*i, i*i+i, ... < n 的倍数全部标 false（从 i*i 开始是因为更小的倍数已被更小的质数标记过）；③ 只需让 i 循环到 sqrt(n)，之后未标记的全是质数；④ 输出计数。时间 O(n log log n)，空间 O(n)。口试追问：为什么从 i*i 开始、为什么循环到 sqrt(n)。线性筛（欧拉筛）是进阶答案：每个合数只被最小质因子筛一次。",
+    "starter": {
+      "python": "n = int(input())  # 埃氏筛：is_prime 数组，i*i 起步进 i 标合数\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // TODO\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\nusing namespace std;\nint main() {\n    // TODO\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "move_zeroes",
+    "title": "移动零",
+    "level": "双指针与窗口",
+    "difficulty": "简单",
+    "tags": [
+      "双指针",
+      "原地操作"
+    ],
+    "statement": "给定 n 个整数（n ≤ 10^5），把所有 0 移到数组末尾，其余非零元素保持原有相对顺序。要求原地操作（O(1) 额外空间），输出处理后的数组。",
+    "input_format": "第一行一个整数 n；第二行 n 个整数，空格分隔。",
+    "output_format": "一行 n 个整数，空格分隔。",
+    "sample_input": "5\n0 1 0 3 12",
+    "sample_output": "1 3 12 0 0",
+    "test_cases": [
+      {
+        "input": "5\n0 1 0 3 12\n",
+        "expected": "1 3 12 0 0"
+      },
+      {
+        "input": "1\n0\n",
+        "expected": "0"
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "expected": "1 2 3"
+      },
+      {
+        "input": "3\n0 0 1\n",
+        "expected": "1 0 0"
+      },
+      {
+        "input": "4\n4 0 0 0\n",
+        "expected": "4 0 0 0"
+      },
+      {
+        "input": "2\n0 -1\n",
+        "expected": "-1 0"
+      }
+    ],
+    "hint": "快慢双指针：slow 指向下一个非零元素的落点，fast 扫描全数组；扫完后 slow 到末尾全填 0。",
+    "approach": "快慢指针两段式：非零前移 + 补零；或一次遍历交换 slow/fast。",
+    "solution_steps": "① slow = 0 表示下一个非零元素应放的位置；② fast 从 0 扫到 n-1：a[fast] != 0 时 a[slow] = a[fast]，slow += 1——非零元素按原顺序全部前移；③ slow 到 n 之间全部填 0；④ 输出。时间 O(n)、空间 O(1)，两趟完成。单趟交换版：a[slow], a[fast] = a[fast], a[slow]，同样保序——口试两种写法都要能写。",
+    "starter": {
+      "python": "nums = list(map(int, input().split()))  # 快慢指针：非零前移，尾部补零\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // TODO\n    }\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\nusing namespace std;\nint main() {\n    // TODO\n    return 0;\n}\n"
+    }
   }
 ]
